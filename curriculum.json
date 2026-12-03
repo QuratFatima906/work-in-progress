@@ -1,0 +1,718 @@
+{
+  "schemaVersion": 1,
+  "title": "Marketing Learning Dashboard",
+  "weeks": [
+    {
+      "id": "week-1",
+      "week": 1,
+      "title": "Marketing fundamentals & consumer psychology",
+      "objective": "Understand marketing and why people buy.",
+      "deliverable": "Customer profile and market understanding.",
+      "tasks": [
+        {
+          "id": "w1-d1",
+          "day": 1,
+          "title": "Marketing and the 4 Ps",
+          "learning": "Read Chapter 1.",
+          "assignment": "Think of a business idea to use throughout this course, then identify its product, price, place and promotion.",
+          "resources": [
+            {
+              "title": "OpenStax Chapter 1",
+              "url": "https://openstax.org/books/principles-marketing/pages/1-introduction"
+            }
+          ],
+          "estimatedMinutes": 60
+        },
+        {
+          "id": "w1-d2",
+          "day": 2,
+          "title": "Perceived value",
+          "learning": "Watch Rory Sutherland’s talk.",
+          "assignment": "Write three ways to increase perceived value without changing the product.",
+          "resources": [
+            {
+              "title": "Life lessons from an ad man",
+              "url": "https://www.ted.com/talks/rory_sutherland_life_lessons_from_an_ad_man"
+            }
+          ],
+          "estimatedMinutes": 60
+        },
+        {
+          "id": "w1-d3",
+          "day": 3,
+          "title": "Consumer behaviour",
+          "learning": "Read selected sections of Chapter 3.",
+          "assignment": "List five reasons people would buy from your business and five reasons they would hesitate.",
+          "resources": [
+            {
+              "title": "OpenStax Chapter 3",
+              "url": "https://openstax.org/books/principles-marketing/pages/3-introduction"
+            }
+          ],
+          "estimatedMinutes": 60
+        },
+        {
+          "id": "w1-d4",
+          "day": 4,
+          "title": "Market segmentation",
+          "learning": "Read selected sections of Chapter 5.",
+          "assignment": "Identify three customer segments.",
+          "resources": [
+            {
+              "title": "OpenStax Chapter 5",
+              "url": "https://openstax.org/books/principles-marketing/pages/5-introduction"
+            }
+          ],
+          "estimatedMinutes": 60
+        },
+        {
+          "id": "w1-d5",
+          "day": 5,
+          "title": "Customer research",
+          "learning": "Read the marketing research introduction.",
+          "assignment": "Interview three potential customers about shopping habits.",
+          "resources": [
+            {
+              "title": "OpenStax Chapter 6",
+              "url": "https://openstax.org/books/principles-marketing/pages/6-introduction"
+            }
+          ],
+          "estimatedMinutes": 60
+        }
+      ]
+    },
+    {
+      "id": "week-2",
+      "week": 2,
+      "title": "Brand strategy & positioning",
+      "objective": "Understand what makes a brand distinctive.",
+      "deliverable": "Brand positioning document.",
+      "tasks": [
+        {
+          "id": "w2-d1",
+          "day": 6,
+          "title": "Brand purpose",
+          "learning": "Watch Simon Sinek’s talk.",
+          "assignment": "Write your brand’s why, how and what.",
+          "resources": [
+            {
+              "title": "How great leaders inspire action",
+              "url": "https://www.ted.com/talks/simon_sinek_how_great_leaders_inspire_action"
+            }
+          ],
+          "estimatedMinutes": 60
+        },
+        {
+          "id": "w2-d2",
+          "day": 7,
+          "title": "Product positioning",
+          "learning": "Explore April Dunford’s articles.",
+          "assignment": "Identify what makes your business idea different.",
+          "resources": [
+            {
+              "title": "April Dunford",
+              "url": "https://www.aprildunford.com/"
+            }
+          ],
+          "estimatedMinutes": 60
+        },
+        {
+          "id": "w2-d3",
+          "day": 8,
+          "title": "Competitor research",
+          "learning": "Explore three brands competing with your business idea and their ads.",
+          "assignment": "Compare messaging, pricing and audiences.",
+          "resources": [
+            {
+              "title": "Meta Ad Library",
+              "url": "https://www.facebook.com/ads/library/"
+            }
+          ],
+          "estimatedMinutes": 60
+        },
+        {
+          "id": "w2-d4",
+          "day": 9,
+          "title": "Pricing psychology",
+          "learning": "Read selected sections of Chapter 12.",
+          "assignment": "Develop three possible pricing strategies.",
+          "resources": [
+            {
+              "title": "OpenStax Chapter 12",
+              "url": "https://openstax.org/books/principles-marketing/pages/12-introduction"
+            }
+          ],
+          "estimatedMinutes": 60
+        },
+        {
+          "id": "w2-d5",
+          "day": 10,
+          "title": "Brand identity",
+          "learning": "Explore two branding case studies.",
+          "assignment": "Write positioning statement, personality and tone of voice.",
+          "resources": [
+            {
+              "title": "The Futur",
+              "url": "https://thefutur.com/"
+            }
+          ],
+          "estimatedMinutes": 60
+        }
+      ]
+    },
+    {
+      "id": "week-3",
+      "week": 3,
+      "title": "Copywriting & persuasion",
+      "objective": "Communicate to create interest and action.",
+      "deliverable": "Headlines, product descriptions and ad copy.",
+      "tasks": [
+        {
+          "id": "w3-d1",
+          "day": 11,
+          "title": "Copywriting fundamentals",
+          "learning": "Study three persuasive copy examples.",
+          "assignment": "Rewrite a product description using benefits.",
+          "resources": [
+            {
+              "title": "Marketing Examples",
+              "url": "https://marketingexamples.com/copywriting"
+            }
+          ],
+          "estimatedMinutes": 60
+        },
+        {
+          "id": "w3-d2",
+          "day": 12,
+          "title": "Persuasion principles",
+          "learning": "Study Cialdini’s principles.",
+          "assignment": "Identify ethical uses of social proof, authority and scarcity.",
+          "resources": [
+            {
+              "title": "Influence at Work",
+              "url": "https://www.influenceatwork.com/"
+            }
+          ],
+          "estimatedMinutes": 60
+        },
+        {
+          "id": "w3-d3",
+          "day": 13,
+          "title": "Hooks and headlines",
+          "learning": "Explore copywriting examples.",
+          "assignment": "Write ten hooks for one product.",
+          "resources": [
+            {
+              "title": "Copyhackers blog",
+              "url": "https://copyhackers.com/blog/"
+            }
+          ],
+          "estimatedMinutes": 60
+        },
+        {
+          "id": "w3-d4",
+          "day": 14,
+          "title": "AIDA and PAS",
+          "learning": "Study Attention–Interest–Desire–Action and Problem–Agitate–Solution.",
+          "assignment": "Write one advertisement using each framework.",
+          "resources": [
+            {
+              "title": "Copyhackers",
+              "url": "https://copyhackers.com/"
+            }
+          ],
+          "estimatedMinutes": 60
+        },
+        {
+          "id": "w3-d5",
+          "day": 15,
+          "title": "Storytelling",
+          "learning": "Explore StoryBrand.",
+          "assignment": "Write a brand story with the customer as main character.",
+          "resources": [
+            {
+              "title": "StoryBrand",
+              "url": "https://storybrand.com/"
+            }
+          ],
+          "estimatedMinutes": 60
+        }
+      ]
+    },
+    {
+      "id": "week-4",
+      "week": 4,
+      "title": "Social media marketing",
+      "objective": "Build a purposeful social media presence.",
+      "deliverable": "Social strategy and seven-day calendar.",
+      "tasks": [
+        {
+          "id": "w4-d1",
+          "day": 16,
+          "title": "Social media fundamentals",
+          "learning": "Start the HubSpot social media course.",
+          "assignment": "Define three measurable objectives.",
+          "resources": [
+            {
+              "title": "HubSpot Social Media",
+              "url": "https://academy.hubspot.com/courses/social-media"
+            }
+          ],
+          "estimatedMinutes": 60
+        },
+        {
+          "id": "w4-d2",
+          "day": 17,
+          "title": "Platform behaviour",
+          "learning": "Continue relevant course lessons.",
+          "assignment": "Compare Instagram, Facebook and TikTok; choose a primary platform.",
+          "resources": [
+            {
+              "title": "HubSpot Social Media",
+              "url": "https://academy.hubspot.com/courses/social-media"
+            }
+          ],
+          "estimatedMinutes": 60
+        },
+        {
+          "id": "w4-d3",
+          "day": 18,
+          "title": "Successful accounts",
+          "learning": "Explore five brands.",
+          "assignment": "Record hooks, formats and storytelling techniques.",
+          "resources": [
+            {
+              "title": "TikTok Creative Center",
+              "url": "https://ads.tiktok.com/business/creativecenter/"
+            }
+          ],
+          "estimatedMinutes": 60
+        },
+        {
+          "id": "w4-d4",
+          "day": 19,
+          "title": "Content pillars",
+          "learning": "Study content strategy lessons.",
+          "assignment": "Create four pillars and five ideas per pillar.",
+          "resources": [
+            {
+              "title": "HubSpot Content Marketing",
+              "url": "https://academy.hubspot.com/courses/content-marketing"
+            }
+          ],
+          "estimatedMinutes": 60
+        },
+        {
+          "id": "w4-d5",
+          "day": 20,
+          "title": "Content calendar",
+          "learning": "Explore content planning resources.",
+          "assignment": "Plan seven days of posts with objectives, formats and captions.",
+          "resources": [
+            {
+              "title": "Buffer resources",
+              "url": "https://buffer.com/resources/"
+            }
+          ],
+          "estimatedMinutes": 60
+        }
+      ]
+    },
+    {
+      "id": "week-5",
+      "week": 5,
+      "title": "Content creation & organic growth",
+      "objective": "Create content that attracts, engages and converts.",
+      "deliverable": "Three posts, two reel concepts and a content library.",
+      "tasks": [
+        {
+          "id": "w5-d1",
+          "day": 21,
+          "title": "Shareable content",
+          "learning": "Explore Jonah Berger’s STEPPS framework.",
+          "assignment": "Brainstorm five shareable ideas.",
+          "resources": [
+            {
+              "title": "Jonah Berger",
+              "url": "https://jonahberger.com/"
+            }
+          ],
+          "estimatedMinutes": 60
+        },
+        {
+          "id": "w5-d2",
+          "day": 22,
+          "title": "Visual storytelling",
+          "learning": "Complete an introductory creative strategy lesson.",
+          "assignment": "Create a social media mood board.",
+          "resources": [
+            {
+              "title": "Meta Blueprint",
+              "url": "https://www.facebook.com/business/learn"
+            }
+          ],
+          "estimatedMinutes": 60
+        },
+        {
+          "id": "w5-d3",
+          "day": 23,
+          "title": "Short-form video",
+          "learning": "Study five successful videos.",
+          "assignment": "Script and record a 15–30 second product reel.",
+          "resources": [
+            {
+              "title": "TikTok Creative Center",
+              "url": "https://ads.tiktok.com/business/creativecenter/"
+            }
+          ],
+          "estimatedMinutes": 60
+        },
+        {
+          "id": "w5-d4",
+          "day": 24,
+          "title": "Influencers and UGC",
+          "learning": "Explore influencer marketing resources.",
+          "assignment": "Shortlist five micro-influencers and draft outreach.",
+          "resources": [
+            {
+              "title": "Shopify influencer marketing",
+              "url": "https://www.shopify.com/blog/topics/influencer-marketing"
+            }
+          ],
+          "estimatedMinutes": 60
+        },
+        {
+          "id": "w5-d5",
+          "day": 25,
+          "title": "Content batch",
+          "learning": "Explore Instagram creator resources.",
+          "assignment": "Produce three posts and a second reel concept; publish if ready.",
+          "resources": [
+            {
+              "title": "Instagram Creators",
+              "url": "https://creators.instagram.com/"
+            }
+          ],
+          "estimatedMinutes": 60
+        }
+      ]
+    },
+    {
+      "id": "week-6",
+      "week": 6,
+      "title": "Paid advertising & performance marketing",
+      "objective": "Understand paid customer acquisition.",
+      "deliverable": "Draft Meta campaign with budget and creatives.",
+      "tasks": [
+        {
+          "id": "w6-d1",
+          "day": 26,
+          "title": "Paid advertising basics",
+          "learning": "Study campaign objectives and ad auctions.",
+          "assignment": "Choose an objective for your business idea.",
+          "resources": [
+            {
+              "title": "Meta Blueprint",
+              "url": "https://www.facebook.com/business/learn"
+            }
+          ],
+          "estimatedMinutes": 60
+        },
+        {
+          "id": "w6-d2",
+          "day": 27,
+          "title": "Campaign structure",
+          "learning": "Study campaigns, ad sets and ads.",
+          "assignment": "Sketch your campaign structure.",
+          "resources": [
+            {
+              "title": "Meta Blueprint",
+              "url": "https://www.facebook.com/business/learn"
+            }
+          ],
+          "estimatedMinutes": 60
+        },
+        {
+          "id": "w6-d3",
+          "day": 28,
+          "title": "Audience targeting",
+          "learning": "Study targeting lessons.",
+          "assignment": "Define two audiences and hypotheses.",
+          "resources": [
+            {
+              "title": "Meta Blueprint",
+              "url": "https://www.facebook.com/business/learn"
+            }
+          ],
+          "estimatedMinutes": 60
+        },
+        {
+          "id": "w6-d4",
+          "day": 29,
+          "title": "Advertising creative",
+          "learning": "Study ten active ads in your business idea’s market.",
+          "assignment": "Create two ad variations with different hooks and visuals.",
+          "resources": [
+            {
+              "title": "Meta Ad Library",
+              "url": "https://www.facebook.com/ads/library/"
+            }
+          ],
+          "estimatedMinutes": 60
+        },
+        {
+          "id": "w6-d5",
+          "day": 30,
+          "title": "Advertising budgets",
+          "learning": "Study campaign budgeting.",
+          "assignment": "Draft a seven-day campaign with spending limit and success criteria; do not publish yet.",
+          "resources": [
+            {
+              "title": "Meta Blueprint",
+              "url": "https://www.facebook.com/business/learn"
+            }
+          ],
+          "estimatedMinutes": 60
+        }
+      ]
+    },
+    {
+      "id": "week-7",
+      "week": 7,
+      "title": "Analytics, conversion & growth",
+      "objective": "Measure performance and make data-driven decisions.",
+      "deliverable": "Marketing dashboard and experimentation plan.",
+      "tasks": [
+        {
+          "id": "w7-d1",
+          "day": 31,
+          "title": "Marketing metrics",
+          "learning": "Study digital marketing measurement.",
+          "assignment": "Define CTR, CPC, CPM, CAC, ROAS, LTV and conversion rate.",
+          "resources": [
+            {
+              "title": "HubSpot Digital Marketing",
+              "url": "https://academy.hubspot.com/courses/digital-marketing"
+            }
+          ],
+          "estimatedMinutes": 60
+        },
+        {
+          "id": "w7-d2",
+          "day": 32,
+          "title": "Google Analytics",
+          "learning": "Start introductory analytics training.",
+          "assignment": "Understand events, acquisition and conversions.",
+          "resources": [
+            {
+              "title": "Google Skillshop",
+              "url": "https://skillshop.withgoogle.com/"
+            }
+          ],
+          "estimatedMinutes": 60
+        },
+        {
+          "id": "w7-d3",
+          "day": 33,
+          "title": "Marketing funnels",
+          "learning": "Study inbound marketing.",
+          "assignment": "Map discovery through repeat purchase.",
+          "resources": [
+            {
+              "title": "HubSpot Inbound",
+              "url": "https://academy.hubspot.com/courses/inbound-marketing"
+            }
+          ],
+          "estimatedMinutes": 60
+        },
+        {
+          "id": "w7-d4",
+          "day": 34,
+          "title": "Conversion optimisation",
+          "learning": "Read two e-commerce UX articles.",
+          "assignment": "Identify five storefront improvements.",
+          "resources": [
+            {
+              "title": "Baymard research",
+              "url": "https://baymard.com/blog"
+            }
+          ],
+          "estimatedMinutes": 60
+        },
+        {
+          "id": "w7-d5",
+          "day": 35,
+          "title": "A/B testing",
+          "learning": "Study experimentation basics.",
+          "assignment": "Design three experiments with hypotheses, metrics and evaluation criteria.",
+          "resources": [
+            {
+              "title": "Optimizely A/B testing",
+              "url": "https://www.optimizely.com/optimization-glossary/ab-testing/"
+            }
+          ],
+          "estimatedMinutes": 60
+        }
+      ]
+    },
+    {
+      "id": "week-8",
+      "week": 8,
+      "title": "Launch, evaluate & iterate",
+      "objective": "Bring everything together in a campaign.",
+      "deliverable": "Marketing playbook and 30-day growth strategy.",
+      "tasks": [
+        {
+          "id": "w8-d1",
+          "day": 36,
+          "title": "Launch strategy",
+          "learning": "Read selected sections of Chapter 2.",
+          "assignment": "Define objectives, audience, channels, offer and budget.",
+          "resources": [
+            {
+              "title": "OpenStax Chapter 2",
+              "url": "https://openstax.org/books/principles-marketing/pages/2-introduction"
+            }
+          ],
+          "estimatedMinutes": 60
+        },
+        {
+          "id": "w8-d2",
+          "day": 37,
+          "title": "Email and retention",
+          "learning": "Start the email marketing course.",
+          "assignment": "Write welcome and abandoned-cart emails.",
+          "resources": [
+            {
+              "title": "HubSpot Email Marketing",
+              "url": "https://academy.hubspot.com/courses/email-marketing"
+            }
+          ],
+          "estimatedMinutes": 60
+        },
+        {
+          "id": "w8-d3",
+          "day": 38,
+          "title": "Launch a campaign",
+          "learning": "Review campaign resources.",
+          "assignment": "Publish organic content; optionally launch a small paid test if ready.",
+          "resources": [
+            {
+              "title": "Meta Blueprint",
+              "url": "https://www.facebook.com/business/learn"
+            }
+          ],
+          "estimatedMinutes": 60
+        },
+        {
+          "id": "w8-d4",
+          "day": 39,
+          "title": "Evaluate results",
+          "learning": "Use your data or the Google Analytics demo account.",
+          "assignment": "Record results and identify improvements; avoid conclusions from insufficient data.",
+          "resources": [
+            {
+              "title": "Google Analytics demo",
+              "url": "https://support.google.com/analytics/answer/6367342"
+            }
+          ],
+          "estimatedMinutes": 60
+        },
+        {
+          "id": "w8-d5",
+          "day": 40,
+          "title": "Next 30 days",
+          "learning": "Review your learning.",
+          "assignment": "Create a monthly content plan, budget, KPI dashboard and experiment backlog.",
+          "resources": [
+            {
+              "title": "HubSpot Digital Marketing",
+              "url": "https://academy.hubspot.com/courses/digital-marketing"
+            }
+          ],
+          "estimatedMinutes": 60
+        }
+      ]
+    }
+  ],
+  "library": {
+    "books": [
+      {
+        "title": "Principles of Marketing",
+        "author": "OpenStax",
+        "recommendedFor": "Weeks 1–8",
+        "url": "https://openstax.org/details/books/principles-marketing"
+      },
+      {
+        "title": "This Is Marketing",
+        "author": "Seth Godin",
+        "recommendedFor": "Weeks 1–2",
+        "url": "https://books.google.com/books?q=This+Is+Marketing+Seth+Godin"
+      },
+      {
+        "title": "Obviously Awesome",
+        "author": "April Dunford",
+        "recommendedFor": "Week 2",
+        "url": "https://www.aprildunford.com/"
+      },
+      {
+        "title": "Influence",
+        "author": "Robert Cialdini",
+        "recommendedFor": "Week 3",
+        "url": "https://www.influenceatwork.com/"
+      },
+      {
+        "title": "Contagious",
+        "author": "Jonah Berger",
+        "recommendedFor": "Weeks 4–5",
+        "url": "https://jonahberger.com/"
+      },
+      {
+        "title": "Building a StoryBrand",
+        "author": "Donald Miller",
+        "recommendedFor": "Weeks 3–5",
+        "url": "https://storybrand.com/"
+      }
+    ],
+    "talks": [
+      {
+        "title": "Life lessons from an ad man",
+        "speaker": "Rory Sutherland",
+        "url": "https://www.ted.com/talks/rory_sutherland_life_lessons_from_an_ad_man"
+      },
+      {
+        "title": "How great leaders inspire action",
+        "speaker": "Simon Sinek",
+        "url": "https://www.ted.com/talks/simon_sinek_how_great_leaders_inspire_action"
+      },
+      {
+        "title": "Choice, happiness and spaghetti sauce",
+        "speaker": "Malcolm Gladwell",
+        "url": "https://www.ted.com/talks/malcolm_gladwell_choice_happiness_and_spaghetti_sauce"
+      },
+      {
+        "title": "How to get your ideas to spread",
+        "speaker": "Seth Godin",
+        "url": "https://www.ted.com/talks/seth_godin_how_to_get_your_ideas_to_spread"
+      },
+      {
+        "title": "How to start a movement",
+        "speaker": "Derek Sivers",
+        "url": "https://www.ted.com/talks/derek_sivers_how_to_start_a_movement"
+      },
+      {
+        "title": "The art of choosing",
+        "speaker": "Sheena Iyengar",
+        "url": "https://www.ted.com/talks/sheena_iyengar_the_art_of_choosing"
+      }
+    ]
+  },
+  "journalPrompts": [
+    "Brand or campaign",
+    "What caught my attention?",
+    "Who is the target audience?",
+    "What desire or emotion does it address?",
+    "What marketing technique is being used?",
+    "How can I apply this to my business?"
+  ]
+}
