@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { curriculum } from '@/lib/curriculum';
 import { parseData, resetStatuses, statusOf, summary, type Data } from '@/lib/progress';
 import { update, useProgress } from './store';
+import { AccountLinks, CopyProgress } from './account-menu';
 import { Confirm, Tick } from './ui';
 
 const LINKS = [['/', 'Overview'], ['/resources', 'Resources'], ['/journal', 'Journal']] as const;
@@ -89,10 +90,10 @@ export function Shell({ children }: { children: ReactNode }) {
   return (
     <>
       <a href="#main" className="btn sr-only focus:not-sr-only focus:fixed focus:z-20 focus:m-2">Skip to content</a>
-      <header className="sticky top-0 z-10 flex min-h-16 flex-wrap items-center justify-between gap-x-6 border-b border-line bg-paper px-5 py-3">
+      <header className="top-0 z-10 flex min-h-16 lg:sticky flex-wrap items-center justify-between gap-x-6 border-b border-line bg-paper px-5 py-3">
         <Link href="/" className="font-medium">{curriculum.title}</Link>
         <nav aria-label="Main">
-          <ul className="flex gap-x-5 text-sm text-soft">
+          <ul className="flex flex-wrap items-center gap-x-4 text-sm text-soft">
             {LINKS.map(([href, label]) => {
               const current = href === '/' ? path === '/' : path.startsWith(href);
               return (
@@ -101,6 +102,7 @@ export function Shell({ children }: { children: ReactNode }) {
                 </li>
               );
             })}
+            <AccountLinks />
           </ul>
         </nav>
       </header>
@@ -109,7 +111,7 @@ export function Shell({ children }: { children: ReactNode }) {
         <nav aria-label="Tasks by week" className="px-3 pb-2">{taskList}</nav>
       </details>
       <div className="md:grid md:grid-cols-[16.25rem_minmax(0,1fr)]">
-        <aside className="hidden border-r border-line md:sticky md:top-16 md:flex md:h-[calc(100dvh-4rem)] md:flex-col">
+        <aside className="hidden border-r border-line md:sticky md:top-0 md:flex lg:top-16 md:h-[calc(100dvh-4rem)] md:flex-col">
           <nav ref={sidebar} aria-label="Tasks by week" className="min-h-0 flex-1 overflow-y-auto px-3 py-5">
             {taskList}
           </nav>
@@ -120,6 +122,7 @@ export function Shell({ children }: { children: ReactNode }) {
             {message && <p className="mb-6 rounded-lg border border-ink p-3">{message}</p>}
             {notice && <p className="mb-6 rounded-lg border border-ink p-3">{notice}</p>}
           </div>
+          <CopyProgress />
           {children}
         </main>
       </div>
@@ -130,7 +133,7 @@ export function Shell({ children }: { children: ReactNode }) {
         if (f) void readImport(f);
       }} />
       <Confirm open={incoming !== null} title="Replace your progress?" action="Replace" onClose={() => setIncoming(null)}
-        body="The imported file replaces all current statuses, notes and journal entries in this browser."
+        body="The imported file replaces all current statuses, notes and journal entries."
         onConfirm={() => { if (incoming) update(() => incoming); }} />
       <Confirm open={resetting} title="Reset progress?" action="Reset" onClose={() => setResetting(false)}
         body="Every task returns to Not started. Your notes and journal are kept."

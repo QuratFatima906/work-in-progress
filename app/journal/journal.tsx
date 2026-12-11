@@ -1,4 +1,5 @@
 'use client';
+import { NOTE_LIMIT } from '@/lib/accounts/changes';
 import { useState } from 'react';
 import { update, useProgress } from '@/components/store';
 import { Confirm } from '@/components/ui';
@@ -13,7 +14,7 @@ const blank = (): JournalEntry => ({
 });
 
 export function Journal() {
-  const { data, ready } = useProgress();
+  const { data, ready, account } = useProgress();
   const [draft, setDraft] = useState<JournalEntry | null>(null);
   const [deleting, setDeleting] = useState<string | null>(null);
   const [error, setError] = useState('');
@@ -42,7 +43,7 @@ export function Journal() {
           </label>
           {fields.map((f) => (
             <label key={f.key} className="block"><span className="label mb-1">{f.label}</span>
-              <textarea className="field" rows={f.key === 'brand' ? 1 : 3} value={draft[f.key]} onChange={(e) => setDraft({ ...draft, [f.key]: e.target.value })} />
+              <textarea maxLength={account?.user ? NOTE_LIMIT : undefined} className="field" rows={f.key === 'brand' ? 1 : 3} value={draft[f.key]} onChange={(e) => setDraft({ ...draft, [f.key]: e.target.value })} />
             </label>
           ))}
           <p role="alert">{error}</p>
