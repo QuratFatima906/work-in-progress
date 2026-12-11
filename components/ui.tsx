@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useRef, type ReactNode } from 'react';
+import { NOTE_LIMIT } from '@/lib/accounts/changes';
 import { statusOf } from '@/lib/progress';
 import { update, useProgress } from './store';
 
@@ -40,13 +41,14 @@ export function DoneButton({ id }: { id: string }) {
 }
 
 export function Notes({ kind, id, label }: { kind: 'taskNotes' | 'deliverableNotes'; id: string; label: string }) {
-  const { data, ready } = useProgress();
+  const { data, ready, account } = useProgress();
   return (
     <label className="block">
       <span className="label mb-1">{label}</span>
       <textarea
         className="field"
         rows={kind === 'taskNotes' ? 8 : 3}
+        maxLength={account?.user ? NOTE_LIMIT : undefined}
         disabled={!ready}
         value={data[kind][id] ?? ''}
         onChange={(e) => {
