@@ -1,0 +1,94 @@
+[
+  {"title": "Understand the marketplace", "days": [
+    {"id": "etsy-d01", "number": 1, "title": "Understand Etsy and its customers", "minutes": 60, "goal": "Explain Etsy's business model and identify why customers choose it.", "tasks": [
+      {"id": "etsy-d01-t01", "text": "Read the Seller Handbook introduction and browse Etsy's homepage and categories."},
+      {"id": "etsy-d01-t02", "text": "Search for five unrelated products (e.g. invitation, crochet toy, planner, personalized gift, craft supply)."},
+      {"id": "etsy-d01-t03", "text": "Open three listings per search; note product format, price, personalization, delivery and reviews."},
+      {"id": "etsy-d01-t04", "text": "Compare Etsy with Amazon, Daraz and an independent online store in terms of traffic, fulfilment and differentiation."},
+      {"id": "etsy-d01-t05", "text": "Write a one-paragraph explanation of how an Etsy order moves from discovery to payout."}], "resources": [{"title": "Etsy marketplace", "url": "https://www.etsy.com/"}, {"title": "Seller Handbook", "url": "https://www.etsy.com/seller-handbook"}], "deliverable": "Marketplace overview and 15 listing observations."},
+    {"id": "etsy-d02", "number": 2, "title": "Learn the rules and business models", "minutes": 75, "goal": "Identify which products you can legally and practically sell.", "tasks": [
+      {"id": "etsy-d02-t01", "text": "Read Etsy Creativity Standards and Seller Policy; summarize made, designed, handpicked and sourced categories."},
+      {"id": "etsy-d02-t02", "text": "Compare original digital downloads, handmade goods and print-on-demand on cost, workload, shipping and scalability."},
+      {"id": "etsy-d02-t03", "text": "Review intellectual property, AI disclosure and production partner requirements; note prohibited resale practices."},
+      {"id": "etsy-d02-t04", "text": "Check commercial-use licenses for fonts, graphics and templates you might use; record restrictions on redistribution."},
+      {"id": "etsy-d02-t05", "text": "Shortlist two business models and write why each suits your skills and available time."}], "resources": [{"title": "Creativity Standards", "url": "https://www.etsy.com/legal/creativity/"}, {"title": "Seller Policy", "url": "https://www.etsy.com/legal/sellers/"}, {"title": "Intellectual Property Policy", "url": "https://www.etsy.com/legal/ip/"}], "deliverable": "Business model comparison and compliance checklist."},
+    {"id": "etsy-d03", "number": 3, "title": "Understand fees, payouts and Pakistan eligibility", "minutes": 90, "goal": "Calculate realistic unit economics and establish whether you can receive payments.", "tasks": [
+      {"id": "etsy-d03-t01", "text": "Verify Pakistan eligibility and Payoneer requirements in official Etsy Help; list required identity, billing and bank details without storing sensitive information in the app."},
+      {"id": "etsy-d03-t02", "text": "Record current listing, transaction, payment processing, setup, advertising and currency conversion fees, including applicable conditions and verification date."},
+      {"id": "etsy-d03-t03", "text": "Learn payout schedules, reserves, refunds and Payoneer withdrawal costs."},
+      {"id": "etsy-d03-t04", "text": "Build a simple calculator: order revenue minus Etsy fees, production, shipping, ads, refunds allowance, currency/withdrawal costs and other expenses."},
+      {"id": "etsy-d03-t05", "text": "Test three hypothetical price points ($5, $10, $25) and calculate break-even price and margin; note taxes separately."}], "resources": [{"title": "Fees policy", "url": "https://www.etsy.com/legal/fees/"}, {"title": "Etsy Help", "url": "https://help.etsy.com/"}, {"title": "Payoneer", "url": "https://www.payoneer.com/"}], "deliverable": "Dated fee sheet, payout readiness checklist and three unit-economics scenarios."}
+  ]},
+  {"title": "Market research", "days": [
+    {"id": "etsy-d04", "number": 4, "title": "Discover potential niches", "minutes": 75, "goal": "Produce five plausible niches based on customer needs, not personal taste alone.", "tasks": [
+      {"id": "etsy-d04-t01", "text": "Brainstorm ten niches, including wedding stationery, children's party printables, business templates, website templates and educational resources."},
+      {"id": "etsy-d04-t02", "text": "Explore Etsy autocomplete for each niche; record specific buyer phrases without treating autocomplete as search volume."},
+      {"id": "etsy-d04-t03", "text": "Check seasonality using Google Trends and Pinterest Trends where available."},
+      {"id": "etsy-d04-t04", "text": "Note customer type, buying occasion, product format and likely price range for each niche."},
+      {"id": "etsy-d04-t05", "text": "Narrow to five niches using fit, apparent demand, feasibility and differentiation."}], "resources": [{"title": "Etsy", "url": "https://www.etsy.com/"}, {"title": "Google Trends", "url": "https://trends.google.com/"}, {"title": "Pinterest Trends", "url": "https://trends.pinterest.com/"}], "deliverable": "Five-niche shortlist with evidence and open questions."},
+    {"id": "etsy-d05", "number": 5, "title": "Research demand and competition", "minutes": 90, "goal": "Compare five niches using repeatable research criteria.", "tasks": [
+      {"id": "etsy-d05-t01", "text": "Collect five long-tail keywords per niche (25 total)."},
+      {"id": "etsy-d05-t02", "text": "Record search result counts when available, relevant listings on the first page, price ranges and recent review activity; distinguish ads from organic results."},
+      {"id": "etsy-d05-t03", "text": "Explore free eRank or other available research tools; use Etsy Marketplace Insights only if accessible before opening a shop."},
+      {"id": "etsy-d05-t04", "text": "Label every metric as observed, estimated or unavailable; record date, region and source."},
+      {"id": "etsy-d05-t05", "text": "Compare demand proxies and competition; select three niches for deeper investigation."}], "resources": [{"title": "eRank", "url": "https://erank.com/"}, {"title": "EverBee", "url": "https://everbee.io/"}, {"title": "Etsy Seller Handbook", "url": "https://www.etsy.com/seller-handbook"}], "deliverable": "25-keyword research table and three-niche shortlist."},
+    {"id": "etsy-d06", "number": 6, "title": "Analyse competitors", "minutes": 90, "goal": "Understand how established sellers position and package products.", "tasks": [
+      {"id": "etsy-d06-t01", "text": "Identify 20 relevant shops across the three niches, including newer and established shops."},
+      {"id": "etsy-d06-t02", "text": "Record shop URL, niche, visible shop sales (if available), reviews, pricing and product range; do not attribute shop-wide sales to individual products."},
+      {"id": "etsy-d06-t03", "text": "Examine at least two representative listings per niche in detail: thumbnail, title, description, formats, customization, bundles and delivery."},
+      {"id": "etsy-d06-t04", "text": "Identify recurring visual styles, trust signals, pricing tiers and product positioning."},
+      {"id": "etsy-d06-t05", "text": "Write three practices worth learning from and three gaps worth exploring without copying designs."}], "resources": [{"title": "Etsy", "url": "https://www.etsy.com/"}, {"title": "Alura", "url": "https://www.alura.io/"}], "deliverable": "20-shop competitor matrix and six detailed listing audits."},
+    {"id": "etsy-d07", "number": 7, "title": "Find unmet customer needs", "minutes": 75, "goal": "Turn customer feedback into actionable product opportunities.", "tasks": [
+      {"id": "etsy-d07-t01", "text": "Read at least 30 publicly available reviews across shortlisted niches, including critical reviews where available."},
+      {"id": "etsy-d07-t02", "text": "Group feedback by usability, quality, editing difficulty, missing formats, delivery and customer support."},
+      {"id": "etsy-d07-t03", "text": "Identify at least five recurring needs or friction points; distinguish isolated complaints from patterns."},
+      {"id": "etsy-d07-t04", "text": "Write five opportunity statements in the form: customer + problem + proposed improvement."},
+      {"id": "etsy-d07-t05", "text": "Select two strongest niche candidates and document evidence for and against each."}], "resources": [{"title": "Etsy marketplace", "url": "https://www.etsy.com/"}, {"title": "Seller Handbook", "url": "https://www.etsy.com/seller-handbook"}], "deliverable": "Review insights table, five opportunity statements and two finalists."}
+  ]},
+  {"title": "Business validation", "days": [
+    {"id": "etsy-d08", "number": 8, "title": "Choose a niche and customer", "minutes": 75, "goal": "Make an evidence-based niche decision.", "tasks": [
+      {"id": "etsy-d08-t01", "text": "Score both finalists from 1–5 on demand evidence, competition opportunity, skill fit, cost, differentiation and operational feasibility."},
+      {"id": "etsy-d08-t02", "text": "Write a specific target customer profile: occasion, budget, constraints and purchase intent."},
+      {"id": "etsy-d08-t03", "text": "Define the customer's job to be done and the problem your product solves."},
+      {"id": "etsy-d08-t04", "text": "Write a one-sentence positioning statement and three differentiators."},
+      {"id": "etsy-d08-t05", "text": "Choose one niche or explicitly decide to gather more evidence; document the reasoning."}], "resources": [{"title": "Etsy Seller Handbook", "url": "https://www.etsy.com/seller-handbook"}], "deliverable": "Niche decision memo and target customer profile."},
+    {"id": "etsy-d09", "number": 9, "title": "Define products and pricing", "minutes": 90, "goal": "Create a commercially coherent first collection.", "tasks": [
+      {"id": "etsy-d09-t01", "text": "Generate ten product ideas within the chosen niche; specify customer, format and benefit for each."},
+      {"id": "etsy-d09-t02", "text": "Select three MVP products based on effort, differentiation and evidence of demand."},
+      {"id": "etsy-d09-t03", "text": "Define exactly what buyers receive, file formats or materials, customization limits and delivery method."},
+      {"id": "etsy-d09-t04", "text": "Calculate contribution margin for each MVP using day 3 fees and realistic labour or production costs."},
+      {"id": "etsy-d09-t05", "text": "Set tentative individual and bundle prices; test a conservative scenario with advertising and refunds."}], "resources": [{"title": "Etsy fees policy", "url": "https://www.etsy.com/legal/fees/"}], "deliverable": "Ten-product backlog and three priced MVP specifications."},
+    {"id": "etsy-d10", "number": 10, "title": "Validate before investing", "minutes": 90, "goal": "Obtain feedback and decide whether to proceed, revise or stop.", "tasks": [
+      {"id": "etsy-d10-t01", "text": "Create rough mockups of the three MVP concepts, clearly labeled as concepts."},
+      {"id": "etsy-d10-t02", "text": "Ask three to five relevant potential customers for feedback on usefulness, clarity, price and alternatives; avoid leading questions."},
+      {"id": "etsy-d10-t03", "text": "Record feedback and distinguish purchase intent from compliments; do not invent responses if nobody is available."},
+      {"id": "etsy-d10-t04", "text": "Define launch budget, weekly time limit and measurable success criteria (e.g. listing visits, genuine orders, contribution margin)."},
+      {"id": "etsy-d10-t05", "text": "Make a go/revise/no-go decision and prioritize changes. If evidence is insufficient, record that and continue research before paying setup fees."}], "resources": [{"title": "Canva", "url": "https://www.canva.com/"}], "deliverable": "Feedback log, experiment criteria and documented launch decision."}
+  ]},
+  {"title": "Prepare and launch", "days": [
+    {"id": "etsy-d11", "number": 11, "title": "Build the first product", "minutes": 120, "goal": "Finish one sellable product rather than a collection of unfinished ideas.", "tasks": [
+      {"id": "etsy-d11-t01", "text": "Create the highest-priority MVP using original or appropriately licensed assets."},
+      {"id": "etsy-d11-t02", "text": "Prepare final files, instructions and preview images; for physical products define packaging and fulfilment instead."},
+      {"id": "etsy-d11-t03", "text": "Test the complete buyer experience on relevant devices or with a sample print; for physical products inspect a sample where feasible."},
+      {"id": "etsy-d11-t04", "text": "Check accessibility, spelling, dimensions, file integrity and license compliance."},
+      {"id": "etsy-d11-t05", "text": "Ask one person to test without your help; fix critical issues or record unresolved blockers."}], "resources": [{"title": "Etsy Help", "url": "https://help.etsy.com/"}], "deliverable": "One quality-checked product and buyer instructions."},
+    {"id": "etsy-d12", "number": 12, "title": "Create shop identity and listing assets", "minutes": 90, "goal": "Prepare a credible shop and a clear, searchable listing.", "tasks": [
+      {"id": "etsy-d12-t01", "text": "Brainstorm five shop names; check Etsy availability and obvious trademark conflicts before committing."},
+      {"id": "etsy-d12-t02", "text": "Define a simple visual identity, shop icon, banner and concise About copy."},
+      {"id": "etsy-d12-t03", "text": "Draft a descriptive product title, relevant tags, category, attributes and buyer-focused description."},
+      {"id": "etsy-d12-t04", "text": "Create listing images showing the product, contents, scale or dimensions, customization and how delivery works; clearly identify mockups."},
+      {"id": "etsy-d12-t05", "text": "Draft FAQs and policies covering delivery, support, returns and customization consistent with Etsy rules and applicable law."}], "resources": [{"title": "How Etsy Search Works", "url": "https://www.etsy.com/seller-handbook/article/375461474487"}, {"title": "Seller Handbook", "url": "https://www.etsy.com/seller-handbook"}, {"title": "WIPO Global Brand Database", "url": "https://branddb.wipo.int/"}], "deliverable": "Shop identity kit and complete first listing draft."},
+    {"id": "etsy-d13", "number": 13, "title": "Prepare account and launch checklist", "minutes": 90, "goal": "Be ready to open the shop without preventable compliance or payment issues.", "tasks": [
+      {"id": "etsy-d13-t01", "text": "Recheck current Pakistan eligibility, setup fee, payout and identity requirements."},
+      {"id": "etsy-d13-t02", "text": "Prepare required documents and billing method privately; verify names and country are consistent across accounts."},
+      {"id": "etsy-d13-t03", "text": "Confirm product files, pricing, listing assets, shop policies and production partner disclosure where applicable."},
+      {"id": "etsy-d13-t04", "text": "Define customer support response routine and refund/issue handling; for physical products verify shipping cost and delivery estimates."},
+      {"id": "etsy-d13-t05", "text": "Set a launch spending cap and review the day 10 decision; list any blockers before opening the account."}], "resources": [{"title": "Open an Etsy shop", "url": "https://help.etsy.com/hc/en-us/articles/115015672808"}, {"title": "Etsy Help", "url": "https://help.etsy.com/"}, {"title": "Payoneer", "url": "https://www.payoneer.com/"}], "deliverable": "Account readiness checklist and launch budget."},
+    {"id": "etsy-d14", "number": 14, "title": "Launch or make a deliberate hold decision", "minutes": 90, "goal": "Publish the first listing if ready and establish a measurement routine.", "tasks": [
+      {"id": "etsy-d14-t01", "text": "If the go decision and readiness checks pass, open the shop using truthful Pakistani details and review fees before authorizing payment; otherwise record the hold decision and blockers."},
+      {"id": "etsy-d14-t02", "text": "If launched, publish the first listing and inspect its public page on desktop and mobile; if held, finalize the offline listing package instead."},
+      {"id": "etsy-d14-t03", "text": "Check delivery settings, pricing, files, policies and payment setup; do not purchase your own listing or manufacture reviews."},
+      {"id": "etsy-d14-t04", "text": "Create a weekly metrics log for visits, orders, conversion, revenue, fees, ad spend and contribution margin; record unavailable metrics as such."},
+      {"id": "etsy-d14-t05", "text": "Write the next 30-day plan: improve the first listing based on evidence, develop the next two MVPs, review metrics weekly and only test ads within a defined budget."}], "resources": [{"title": "Etsy Sell", "url": "https://www.etsy.com/sell"}, {"title": "Seller Handbook", "url": "https://www.etsy.com/seller-handbook"}], "deliverable": "Live listing URL or documented hold decision, metrics tracker and 30-day plan."}
+  ]}
+]

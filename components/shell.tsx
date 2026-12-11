@@ -3,18 +3,21 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { curriculum } from '@/lib/curriculum';
-import { parseData, resetStatuses, statusOf, summary, type Data } from '@/lib/progress';
+import { parseData, statusOf, summary, type Data } from '@/lib/progress';
 import { update, useProgress } from './store';
 import { AccountLinks, CopyProgress } from './account-menu';
 import { Confirm, Tick } from './ui';
 
-const LINKS = [['/', 'Overview'], ['/resources', 'Resources'], ['/journal', 'Journal']] as const;
+import { courseData, etsySummary, replaceCourse, resetCourse, type Course } from '@/lib/course-progress';
+import { EtsyNavigation } from './etsy-navigation';
 
-function exportProgress(data: Data) {
-  const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
+const LINKS = [['/social-media-marketing', 'Overview'], ['/resources', 'Resources'], ['/journal', 'Journal']] as const;
+
+function exportProgress(data: Data, course: Course) {
+  const url = URL.createObjectURL(new Blob([JSON.stringify({ ...courseData(data, course), course }, null, 2)], { type: 'application/json' }));
   const a = document.createElement('a');
   a.href = url;
-  a.download = `marketing-progress-${new Date().toLocaleDateString('en-CA')}.json`;
+  a.download = `${course}-progress-${new Date().toLocaleDateString('en-CA')}.json`;
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
@@ -22,7 +25,14 @@ function exportProgress(data: Data) {
 export function Shell({ children }: { children: ReactNode }) {
   const { data, ready, message } = useProgress();
   const path = usePathname();
-  const s = summary(data);
+  const etsy = path === '/etsy' || path.startsWith('/etsy/');
+  const marketing = LINKS.some(([href]) => path === href) || path.startsWith('/tasks/');
+  const active = etsy || marketing;
+  const course = etsy ? 'etsy' : 'marketing';
+  const s = etsy ? etsySummary(data) : summary(data);
+  const navLabel = etsy ? 'Days by phase' : 'Tasks by week';
+  const links = marketing ? LINKS : [];
+
   const sidebar = useRef<HTMLElement>(null);
   const mobileMenu = useRef<HTMLDetailsElement>(null);
   useEffect(() => {
@@ -45,7 +55,13 @@ export function Shell({ children }: { children: ReactNode }) {
   async function readImport(f: File) {
     setNotice('');
     try {
-      const r = parseData(await f.text(), true);
+      const text = await f.text();
+      const source = JSON.parse(text)?.course ?? 'marketing';
+      if (source !== course) {
+        setNotice('Nothing was imported. Choose a backup for this course.');
+        return;
+      }
+      const r = parseData(text, true);
       if (r.ok) setIncoming(r.data);
       else setNotice(`Nothing was imported. ${r.error}`);
     } catch {
@@ -53,7 +69,27 @@ export function Shell({ children }: { children: ReactNode }) {
     }
   }
 
-  const taskList = (
+  if (path === '/') {
+    return (
+      <div className="min-h-dvh bg-[#faf9f6] px-5 sm:px-8">
+        <div className="mx-auto max-w-[1040px]">
+          <header className="flex items-center justify-between py-6 sm:py-8">
+            <span className="text-3xl font-semibold tracking-[-0.065em]">wip.</span>
+            <nav aria-label="Account">
+              <ul className="flex gap-5 text-sm text-soft"><AccountLinks /></ul>
+            </nav>
+          </header>
+          <main id="main">
+            {message && <p role="alert" className="my-4 rounded-lg border border-ink p-3">{message}</p>}
+            <CopyProgress />
+            {children}
+          </main>
+        </div>
+      </div>
+    );
+  }
+
+  const taskList = etsy ? <EtsyNavigation /> : (
     <>
             {curriculum.weeks.map((w) => (
               <section key={w.id} className="mb-5">
@@ -81,7 +117,7 @@ export function Shell({ children }: { children: ReactNode }) {
   const tools = (
     <>
       <p className="w-full text-muted tabular-nums">{s.completed}/{s.total} complete</p>
-      <button className="link min-h-8" disabled={!ready} onClick={() => exportProgress(data)}>Export</button>
+      <button className="link min-h-8" disabled={!ready} onClick={() => exportProgress(data, course)}>Export</button>
       <button className="link min-h-8" disabled={!ready} onClick={() => file.current?.click()}>Import</button>
       <button className="link min-h-8" disabled={!ready} onClick={() => setResetting(true)}>Reset</button>
     </>
@@ -91,11 +127,14 @@ export function Shell({ children }: { children: ReactNode }) {
     <>
       <a href="#main" className="btn sr-only focus:not-sr-only focus:fixed focus:z-20 focus:m-2">Skip to content</a>
       <header className="top-0 z-10 flex min-h-16 lg:sticky flex-wrap items-center justify-between gap-x-6 border-b border-line bg-paper px-5 py-3">
-        <Link href="/" className="font-medium">{curriculum.title}</Link>
+        <div className="flex flex-wrap items-center gap-x-5"><Link href="/" className="text-sm text-soft hover:underline">{active ? "← Back to courses" : "Courses"}</Link>
+          {marketing && <Link href="/social-media-marketing" className="font-medium">{curriculum.title}</Link>}
+        </div>
         <nav aria-label="Main">
           <ul className="flex flex-wrap items-center gap-x-4 text-sm text-soft">
-            {LINKS.map(([href, label]) => {
-              const current = href === '/' ? path === '/' : path.startsWith(href);
+            {etsy && <li><Link className="block py-1.5 hover:underline" href="/etsy">Etsy overview</Link></li>}
+            {links.map(([href, label]) => {
+              const current = path === href;
               return (
                 <li key={href}>
                   <Link href={href} aria-current={current ? 'page' : undefined} className="block py-1.5 hover:underline aria-[current=page]:font-medium aria-[current=page]:text-ink">{label}</Link>
@@ -106,17 +145,17 @@ export function Shell({ children }: { children: ReactNode }) {
           </ul>
         </nav>
       </header>
-      <details ref={mobileMenu} className="border-b border-line md:hidden">
-        <summary className="px-5 py-3 text-sm">All tasks</summary>
-        <nav aria-label="Tasks by week" className="px-3 pb-2">{taskList}</nav>
-      </details>
-      <div className="md:grid md:grid-cols-[16.25rem_minmax(0,1fr)]">
-        <aside className="hidden border-r border-line md:sticky md:top-0 md:flex lg:top-16 md:h-[calc(100dvh-4rem)] md:flex-col">
-          <nav ref={sidebar} aria-label="Tasks by week" className="min-h-0 flex-1 overflow-y-auto px-3 py-5">
+      {active && <details ref={mobileMenu} className="border-b border-line md:hidden">
+        <summary className="px-5 py-3 text-sm">{etsy ? 'All days' : 'All tasks'}</summary>
+        <nav aria-label={navLabel} className="px-3 pb-2">{taskList}</nav>
+      </details>}
+      <div className={active ? "md:grid md:grid-cols-[16.25rem_minmax(0,1fr)]" : ""}>
+        {active && <aside className="hidden border-r border-line md:sticky md:top-0 md:flex lg:top-16 md:h-[calc(100dvh-4rem)] md:flex-col">
+          <nav ref={sidebar} aria-label={navLabel} className="min-h-0 flex-1 overflow-y-auto px-3 py-5">
             {taskList}
           </nav>
           <div className="flex flex-wrap gap-x-4 border-t border-line px-5 py-3 text-sm">{tools}</div>
-        </aside>
+        </aside>}
         <main id="main" tabIndex={-1} className="mx-auto w-full max-w-[46.25rem] px-5 py-8 outline-none md:py-20">
           <div role="alert">
             {message && <p className="mb-6 rounded-lg border border-ink p-3">{message}</p>}
@@ -126,18 +165,18 @@ export function Shell({ children }: { children: ReactNode }) {
           {children}
         </main>
       </div>
-      <footer className="flex flex-wrap gap-x-4 border-t border-line px-5 py-4 text-sm md:hidden">{tools}</footer>
+      {active && <footer className="flex flex-wrap gap-x-4 border-t border-line px-5 py-4 text-sm md:hidden">{tools}</footer>}
       <input ref={file} type="file" accept="application/json,.json" hidden aria-label="Progress file" onChange={(e) => {
         const f = e.target.files?.[0];
         e.target.value = '';
         if (f) void readImport(f);
       }} />
       <Confirm open={incoming !== null} title="Replace your progress?" action="Replace" onClose={() => setIncoming(null)}
-        body="The imported file replaces all current statuses, notes and journal entries."
-        onConfirm={() => { if (incoming) update(() => incoming); }} />
+        body="The imported file replaces progress and notes for this course, including any course journal."
+        onConfirm={() => { if (incoming) update((data) => replaceCourse(data, course, incoming)); }} />
       <Confirm open={resetting} title="Reset progress?" action="Reset" onClose={() => setResetting(false)}
-        body="Every task returns to Not started. Your notes and journal are kept."
-        onConfirm={() => update(resetStatuses)} />
+        body="Every task in this course returns to Not started. Your notes and journal are kept."
+        onConfirm={() => update((data) => resetCourse(data, course))} />
     </>
   );
 }

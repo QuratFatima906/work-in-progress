@@ -1,4 +1,4 @@
-import { curriculum, tasks } from '../curriculum.ts';
+import { taskIds, deliverableIds } from '../curriculum.ts';
 import { emptyData, JOURNAL_FIELDS, parseData, STATUSES, type Data, type JournalEntry, type Status } from '../progress.ts';
 
 export const NOTE_LIMIT = 16000;
@@ -8,8 +8,6 @@ export const kinds = ['statuses', 'taskNotes', 'deliverableNotes', 'journal'] as
 export type Change = { kind: typeof kinds[number]; id: string; value: string | JournalEntry | null };
 export type Save = { id: string; changes: Change[] } | { id: string; guest: Data };
 
-const taskIds = new Set(tasks.map(({ id }) => id));
-const weekIds = new Set(curriculum.weeks.map(({ id }) => id));
 const record = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
 const validText = (value: unknown, limit: number): value is string =>
@@ -93,7 +91,7 @@ function parseChange(candidate: unknown, allowRetired = false): Change | null {
     return { kind, id, value: value as Status | null };
   }
   if ((kind === 'taskNotes' && (allowRetired || value === null || taskIds.has(id)) ||
-    kind === 'deliverableNotes' && (allowRetired || value === null || weekIds.has(id))) &&
+    kind === 'deliverableNotes' && (allowRetired || value === null || deliverableIds.has(id))) &&
     (value === null || validText(value, NOTE_LIMIT))) {
     return { kind, id, value };
   }

@@ -5,7 +5,7 @@ import { Shell } from '@/components/shell';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: { default: 'Marketing Learning Dashboard', template: '%s · Marketing Learning Dashboard' },
+  title: { default: 'Learning in progress', template: '%s · Learning in progress' },
   robots: { index: false, follow: false },
 };
 
