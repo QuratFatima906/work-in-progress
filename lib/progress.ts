@@ -1,4 +1,4 @@
-import { curriculum, tasks } from './curriculum.ts';
+import { taskIds, deliverableIds, tasks } from './curriculum.ts';
 
 export const STATUSES = ['Not started', 'In progress', 'Completed'] as const;
 export type Status = (typeof STATUSES)[number];
@@ -29,8 +29,6 @@ export function summary(d: Data) {
   };
 }
 
-const taskIds = new Set(tasks.map((t) => t.id));
-const weekIds = new Set(curriculum.weeks.map((w) => w.id));
 const isObject = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
 const isDate = (v: unknown) =>
   typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(v)) && new Date(v).toISOString().startsWith(v);
@@ -55,7 +53,7 @@ export function parseData(text: string, strictIds: boolean): { ok: true; data: D
     const isStatus = (x: unknown) => STATUSES.includes(x as Status);
     const statuses = checkRecord(raw.statuses, 'statuses', taskIds, strictIds, isStatus) as Data['statuses'];
     const taskNotes = checkRecord(raw.taskNotes, 'taskNotes', taskIds, strictIds, isText) as Data['taskNotes'];
-    const deliverableNotes = checkRecord(raw.deliverableNotes, 'deliverableNotes', weekIds, strictIds, isText) as Data['deliverableNotes'];
+    const deliverableNotes = checkRecord(raw.deliverableNotes, 'deliverableNotes', deliverableIds, strictIds, isText) as Data['deliverableNotes'];
     if (!Array.isArray(raw.journal)) throw new Error('"journal" is missing or invalid.');
     const seen = new Set<string>();
     const journal = raw.journal.map((e: unknown): JournalEntry => {
