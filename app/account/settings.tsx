@@ -48,6 +48,7 @@ export function AccountSettings({ destination }: { destination: string }) {
         throw new Error();
       }
       clearSignedInProgress(user.id);
+      // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- Clear all in-memory learner state on sign-out.
       window.location.assign('/');
     } catch {
       setError(remove ? 'Your account could not be deleted. Try again.' : 'You could not be signed out. Try again.');

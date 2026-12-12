@@ -50,7 +50,7 @@ export default function Courses() {
           Always a work in progress.
         </h1>
         <p className="mt-4 max-w-[35rem] text-pretty text-soft md:text-lg md:leading-relaxed">
-          A collection of things I'm learning, with structured roadmaps, curated resources and practical exercises.
+          A collection of things I&apos;m learning, with structured roadmaps, curated resources and practical exercises.
         </p>
       </div>
       <section aria-labelledby="learning">
