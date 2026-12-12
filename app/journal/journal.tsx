@@ -91,7 +91,7 @@ function JournalEditor({ course, storageKey }: { course: Course; storageKey: str
       {ready && entries.length === 0 && !draft && <p className="mt-8 text-muted">No entries yet.</p>}
       {entries.map((entry) => (
         <article key={entry.id} className="mt-8 border-t border-line pt-6">
-          <h2>{entry.brand || 'Untitled'}</h2>
+          <h2 className="wrap-anywhere">{entry.brand || 'Untitled'}</h2>
           <p className="label"><time dateTime={entry.date}>{entry.date}</time></p>
           <dl className="mt-4 space-y-3">
             {fields.filter((f) => f.key !== 'brand' && entry[f.key]).map((f) => (
