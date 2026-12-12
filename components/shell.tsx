@@ -62,22 +62,23 @@ export function Shell({ children }: { children: ReactNode }) {
   const file = useRef<HTMLInputElement>(null);
   const [incoming, setIncoming] = useState<Data | null>(null);
   const [resetting, setResetting] = useState(false);
-  const [notice, setNotice] = useState('');
+  const [notice, setNotice] = useState<{ path: string; text: string } | null>(null);
 
   async function readImport(f: File) {
-    setNotice('');
+    setNotice(null);
+    const report = (text: string) => setNotice({ path, text });
     try {
       const text = await f.text();
       const source = JSON.parse(text)?.course ?? 'marketing';
       if (source !== course) {
-        setNotice('Nothing was imported. Choose a backup for this course.');
+        report('Nothing was imported. Choose a backup for this course.');
         return;
       }
       const r = parseData(text, true);
       if (r.ok) setIncoming(r.data);
-      else setNotice(`Nothing was imported. ${r.error}`);
+      else report(`Nothing was imported. ${r.error}`);
     } catch {
-      setNotice('Nothing was imported. The file could not be read.');
+      report('Nothing was imported. The file could not be read.');
     }
   }
 
@@ -139,13 +140,16 @@ export function Shell({ children }: { children: ReactNode }) {
         </aside>}
         <main id="main" tabIndex={-1} className="mx-auto w-full max-w-[46.25rem] px-5 py-8 outline-none md:py-20">
           {status}
-          <div role="alert">
-            {notice && <p className="mb-6 rounded-lg border border-ink p-3">{notice}</p>}
-          </div>
           <CopyProgress />
           {children}
         </main>
       </div>
+      {notice?.path === path && (
+        <div className="fixed bottom-16 left-3 z-20 flex w-[min(22rem,calc(100%-1.5rem))] items-center gap-2 rounded-xl border border-line bg-paper py-1 pr-1 pl-4 text-sm shadow-lg">
+          <p role="alert" className="wrap-anywhere">{notice.text}</p>
+          <button className="btn ml-auto shrink-0" onClick={() => setNotice(null)}>Dismiss</button>
+        </div>
+      )}
       {active && <footer className="md:hidden">{progress}</footer>}
       <input ref={file} type="file" accept="application/json,.json" hidden aria-label="Progress file" onChange={(e) => {
         const f = e.target.files?.[0];
