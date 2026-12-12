@@ -66,7 +66,7 @@ export default function Courses() {
 
             return (
               <Link key={course.id} href={href}
-                className="group flex flex-col overflow-hidden rounded-xl border border-line bg-paper transition-colors duration-200 hover:border-ink/30 focus-visible:outline-offset-4 motion-reduce:transition-none">
+                className="flex flex-col overflow-hidden rounded-xl border border-line bg-paper transition-colors duration-150 ease-out hover:border-ink/30 focus-visible:outline-offset-4 motion-reduce:transition-none">
                 <CourseArt id={course.id} />
                 <div className="flex flex-1 flex-col p-5 lg:p-7">
                   <h3 className="text-[1.375rem] leading-tight font-medium tracking-tight lg:text-2xl">{course.title}</h3>
@@ -76,7 +76,9 @@ export default function Courses() {
                   </div>
                   <progress aria-label={course.title + ' progress'} value={ready && !unavailable ? completed : undefined}
                     max={total} className={`progress mt-2 ${course.id === 'etsy' ? '[--color-done:#995731]' : '[--color-done:#557449]'}`} />
-                  <span className="mt-6 flex items-center justify-between text-sm font-medium">{action}<Arrow /></span>
+                  <span className="mt-5 self-start text-sm font-semibold text-ink underline decoration-ink/40 underline-offset-4">
+                    {action}
+                  </span>
                 </div>
               </Link>
             );
@@ -90,7 +92,7 @@ export default function Courses() {
         More things to learn, eventually.
       </div>
       <footer className="flex justify-end border-t border-line py-6">
-        <a href="https://quratt.com/" className="flex min-h-6 items-center gap-1 text-sm text-soft hover:text-ink">quratt.com <Arrow /></a>
+        <a href="https://quratt.com/" className="flex min-h-11 items-center gap-1 text-sm text-muted hover:text-ink">quratt.com <Arrow /></a>
       </footer>
     </>
   );
