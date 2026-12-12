@@ -21,11 +21,16 @@ export default function EtsyOverview() {
         <p className="mt-2">{next?.goal}</p>
         <Link className="btn btn-primary mt-4" href={`/etsy/${(next ?? days[0]).id}`}>{next ? 'Open day' : 'Review from day 1'}</Link>
       </section>
-      <section className="mt-8 border-t border-line pt-6">
-        <h2>Working through the roadmap</h2>
-        <p className="prose mt-2">Choose any day and work at your own pace. Allow 60–90 minutes per day and up to two hours to build your product.</p>
-        <p className="prose mt-2">Keep research in your notes or a spreadsheet. Treat sales estimates as estimates and check current fees and rules with Etsy. All paid tools are optional.</p>
-      </section>
+      <aside role="note" aria-label="Roadmap tip" className="mt-8 flex items-start gap-3 rounded-lg bg-fill/60 p-4 text-sm leading-relaxed text-soft">
+        <svg aria-hidden="true" viewBox="0 0 24 24" className="mt-0.5 size-4.5 shrink-0 text-muted"
+          fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M9 17c0-3-4-3.5-4-8a7 7 0 1 1 14 0c0 4.5-4 5-4 8H9Zm1 3h4m-3 2h2" />
+        </svg>
+        <div className="space-y-2 text-pretty">
+          <p>Follow the plan at your own pace. Set aside 60–90 minutes each day and up to two hours for building your product.</p>
+          <p>Keep track of your research in a notebook or spreadsheet. Sales figures are estimates, so always check Etsy for the latest fees and rules. You don’t need to buy any paid tools to get started.</p>
+        </div>
+      </aside>
     </>
   );
 }

@@ -6,19 +6,30 @@ import { Confirm } from '@/components/ui';
 import { curriculum } from '@/lib/curriculum';
 import { JOURNAL_FIELDS, type JournalEntry } from '@/lib/progress';
 
-const fields = JOURNAL_FIELDS.map((key, i) => ({ key, label: curriculum.journalPrompts[i] }));
+import { courseData, type Course } from '@/lib/course-progress';
 
-const blank = (): JournalEntry => ({
-  id: crypto.randomUUID(), date: new Date().toLocaleDateString('en-CA'),
+const etsyPrompts = [
+  'Product idea or shop',
+  'What caught your attention?',
+  'Who is the buyer?',
+  'What problem does it solve?',
+  'What evidence supports or challenges the idea?',
+  'What will you test next?',
+];
+
+const blank = (course: Course): JournalEntry => ({
+  id: course === 'etsy' ? 'etsy-' + crypto.randomUUID() : crypto.randomUUID(), date: new Date().toLocaleDateString('en-CA'),
   brand: '', hook: '', audience: '', emotion: '', technique: '', application: '',
 });
 
-export function Journal() {
+export function Journal({ course = 'marketing' }: { course?: Course }) {
+  const prompts = course === 'etsy' ? etsyPrompts : curriculum.journalPrompts;
+  const fields = JOURNAL_FIELDS.map((key, i) => ({ key, label: prompts[i] }));
   const { data, ready, account } = useProgress();
   const [draft, setDraft] = useState<JournalEntry | null>(null);
   const [deleting, setDeleting] = useState<string | null>(null);
   const [error, setError] = useState('');
-  const entries = [...data.journal].sort((a, b) => b.date.localeCompare(a.date));
+  const entries = courseData(data, course).journal.sort((a, b) => b.date.localeCompare(a.date));
 
   function edit(entry: JournalEntry | null) {
     setError('');
@@ -52,7 +63,7 @@ export function Journal() {
             <button type="button" className="btn" onClick={() => edit(null)}>Cancel</button>
           </div>
         </form>
-      ) : <button className="btn btn-primary mt-6" disabled={!ready} onClick={() => edit(blank())}>New entry</button>}
+      ) : <button className="btn btn-primary mt-6" disabled={!ready} onClick={() => edit(blank(course))}>New entry</button>}
       {ready && entries.length === 0 && !draft && <p className="mt-8 text-muted">No entries yet.</p>}
       {entries.map((entry) => (
         <article key={entry.id} className="mt-8 border-t border-line pt-6">

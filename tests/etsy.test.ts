@@ -46,3 +46,18 @@ test('legacy imports, sync and resets preserve the other course and notes', () =
   assert.deepEqual(resetCourse(combined, 'etsy').deliverableNotes, data.deliverableNotes);
   assert.deepEqual(resetCourse(combined, 'marketing').statuses, data.statuses);
 });
+
+test('Etsy journal entries sync and survive legacy marketing imports independently', () => {
+  const data = emptyData();
+  const legacy = {
+    id: crypto.randomUUID(), date: '2026-12-12', brand: 'Marketing',
+    hook: '', audience: '', emotion: '', technique: '', application: '',
+  };
+  const etsy = { ...legacy, id: 'etsy-' + crypto.randomUUID(), brand: 'Shop' };
+  data.journal = [legacy, etsy];
+  assert.ok(parseSave({ id: crypto.randomUUID(), changes: diff(emptyData(), data) }));
+  assert.deepEqual(courseData(data, 'marketing').journal, [legacy]);
+  assert.deepEqual(courseData(data, 'etsy').journal, [etsy]);
+  assert.deepEqual(replaceCourse(data, 'marketing', emptyData()).journal, [etsy]);
+  assert.deepEqual(replaceCourse(data, 'etsy', emptyData()).journal, [legacy]);
+});

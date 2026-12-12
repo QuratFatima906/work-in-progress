@@ -27,7 +27,7 @@
   .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 2.5rem; border-radius: 999px; padding: 0.4rem 1.25rem; border: 1px solid var(--color-line); background: #fff; box-shadow: var(--shadow-soft); font-size: 0.875rem; font-weight: 500; transition: transform 160ms var(--ease-out); }
   .btn-primary { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-paper); }
   .btn:active:not(:disabled) { transform: scale(0.97); }
-  .link { text-decoration: underline; text-decoration-color: #a5a49d; text-underline-offset: 3px; overflow-wrap: anywhere; }
+  .link { text-decoration: none; overflow-wrap: anywhere; }
   .label { display: block; color: var(--color-muted); font-size: 0.875rem; }
   .prose { color: var(--color-soft); }
   .row { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; min-height: 2rem; border-radius: 6px; padding: 0.25rem 0.5rem; font-size: 0.875rem; color: var(--color-soft); }
@@ -38,10 +38,43 @@
   .progress::-moz-progress-bar { background: var(--color-done); }
   @media (hover: hover) and (pointer: fine) {
     .row:hover:not([aria-current='page']) { background: var(--color-fill); }
-    .link:hover { text-decoration-color: currentColor; }
+    .link:hover { color: var(--color-done); }
   }
   @media (prefers-reduced-motion: reduce) {
     .btn { transition: none; }
     .btn:active:not(:disabled) { transform: none; }
+  }
+}
+
+html:has(dialog[data-course-menu][open]) { overflow: hidden; }
+
+.course-settings[data-pointer] {
+  transform-origin: calc(100% - 22px) calc(100% + 26px);
+  transition: opacity 120ms ease-out, transform 120ms var(--ease-out),
+    display 120ms allow-discrete, overlay 120ms allow-discrete;
+}
+
+.course-settings[data-pointer]:popover-open {
+  transition-duration: 180ms;
+}
+
+.course-settings[data-pointer]:not(:popover-open) {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(4px) scale(.95);
+}
+
+@starting-style {
+  .course-settings[data-pointer]:popover-open {
+    opacity: 0;
+    transform: translateY(4px) scale(.95);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .course-settings[data-pointer]:not(:popover-open),
+  .course-settings[data-pointer]:popover-open {
+    transform: none;
+    transition-duration: 100ms;
   }
 }
