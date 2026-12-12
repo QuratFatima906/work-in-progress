@@ -91,7 +91,7 @@ export default function Courses() {
         More things to learn, eventually.
       </div>
       <footer className="flex justify-end border-t border-line py-6">
-        <a href="https://quratt.com/" className="flex items-center gap-1 text-sm text-soft hover:text-ink">quratt.com <Arrow /></a>
+        <a href="https://quratt.com/" className="flex min-h-6 items-center gap-1 text-sm text-soft hover:text-ink">quratt.com <Arrow /></a>
       </footer>
     </>
   );
