@@ -15,25 +15,33 @@ export async function readLearning(db: Pool | PoolClient, userId: string): Promi
   return apply(emptyData(), rows);
 }
 
-async function writeChange(db: PoolClient, userId: string, { kind, id, value }: Change): Promise<void> {
-  if (kind === 'journal') {
-    if (value === null) {
-      await db.query('DELETE FROM learner_journal WHERE user_id = $1 AND item_id = $2', [userId, id]);
-    } else {
-      await db.query(
-        `INSERT INTO learner_journal (user_id, item_id, value) VALUES ($1, $2, $3)
-         ON CONFLICT (user_id, item_id) DO UPDATE SET value = EXCLUDED.value`,
-        [userId, id, JSON.stringify(value)],
-      );
-    }
-    return;
-  }
+async function writeChanges(db: PoolClient, userId: string, changes: Change[]): Promise<void> {
+  // A batch can edit the same item twice. Only the final value belongs in storage.
+  const latest = new Map(changes.map(change => [change.kind + ':' + change.id, change]));
+  const rows = [...latest.values()];
+  const progress = rows.filter(row => row.kind !== 'journal');
+  const entries = rows.filter(row => row.kind === 'journal' && row.value !== null);
+  const deleted = rows.filter(row => row.kind === 'journal' && row.value === null).map(row => row.id);
 
-  await db.query(
-    `INSERT INTO learner_progress (user_id, kind, item_id, value) VALUES ($1, $2, $3, $4)
-     ON CONFLICT (user_id, kind, item_id) DO UPDATE SET value = EXCLUDED.value, updated_at = clock_timestamp()`,
-    [userId, kind, id, value === null ? null : JSON.stringify(value)],
-  );
+  if (progress.length) {
+    await db.query(
+      `INSERT INTO learner_progress (user_id, kind, item_id, value)
+       SELECT $1, kind, id, value FROM jsonb_to_recordset($2::jsonb) AS changes(kind text, id text, value jsonb)
+       ON CONFLICT (user_id, kind, item_id) DO UPDATE SET value = EXCLUDED.value, updated_at = clock_timestamp()`,
+      [userId, JSON.stringify(progress)],
+    );
+  }
+  if (entries.length) {
+    await db.query(
+      `INSERT INTO learner_journal (user_id, item_id, value)
+       SELECT $1, id, value FROM jsonb_to_recordset($2::jsonb) AS changes(id text, value jsonb)
+       ON CONFLICT (user_id, item_id) DO UPDATE SET value = EXCLUDED.value`,
+      [userId, JSON.stringify(entries)],
+    );
+  }
+  if (deleted.length) {
+    await db.query('DELETE FROM learner_journal WHERE user_id = $1 AND item_id = ANY($2::text[])', [userId, deleted]);
+  }
 }
 
 export async function markActive(db: Pool | PoolClient, userId: string): Promise<void> {
@@ -82,9 +90,7 @@ export async function saveLearning(pool: Pool, userId: string, save: Save): Prom
           [userId, completed, [...taskIds]],
         );
       }
-      for (const change of changes) {
-        await writeChange(db, userId, change);
-      }
+      await writeChanges(db, userId, changes);
 
       await db.query(
         `UPDATE learner_milestones SET

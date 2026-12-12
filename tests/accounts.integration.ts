@@ -83,6 +83,27 @@ test('real PostgreSQL and Better Auth sessions isolate learners and protect admi
     assert.equal((await save(request(learner, initial))).status, 200);
     assert.deepEqual((await (await learning(request(owner))).json()).data, emptyData());
 
+    const entry = {
+      id: randomUUID(), date: '2026-12-03', brand: 'Example', hook: '', audience: '', emotion: '', technique: '', application: '',
+    };
+    const batch = await save(request(learner, { id: randomUUID(), changes: [
+      { kind: 'taskNotes', id: second, value: 'First' },
+      { kind: 'journal', id: entry.id, value: entry },
+      { kind: 'taskNotes', id: second, value: 'Last' },
+    ] }));
+    assert.equal(batch.status, 200);
+    const { data } = await batch.json();
+    assert.equal(data.taskNotes[second], 'Last');
+    assert.equal(data.journal[0].brand, entry.brand);
+    const removed = await save(request(learner, { id: randomUUID(), changes: [
+      { kind: 'journal', id: entry.id, value: null },
+      { kind: 'taskNotes', id: second, value: null },
+    ] }));
+    assert.equal(removed.status, 200);
+    const cleared = (await removed.json()).data;
+    assert.deepEqual(cleared.journal, []);
+    assert.equal(cleared.taskNotes[second], undefined);
+
     const guest = emptyData();
     guest.taskNotes[first] = 'Browser note';
     const copy = { id: randomUUID(), guest };
