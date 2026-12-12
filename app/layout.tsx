@@ -5,7 +5,7 @@ import { Shell } from '@/components/shell';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: { default: 'Learning in progress', template: '%s · Learning in progress' },
+  title: { default: 'Work in progress', template: '%s · Work in progress' },
   robots: { index: false, follow: false },
 };
 

@@ -46,8 +46,8 @@ export default function Courses() {
   return (
     <>
       <div className="pt-8 pb-10 md:pt-14 md:pb-16">
-        <h1 className="text-[clamp(2.125rem,5vw,3.5rem)] leading-[1.12] tracking-[-0.055em]">
-          Always a work in progress.
+        <h1 className="text-[clamp(1.75rem,9vw,2.125rem)] md:text-[clamp(2.125rem,5vw,3.5rem)] leading-[1.12] font-normal tracking-[-0.055em] text-muted">
+          Always a <span className="inline-block font-semibold text-ink">work in progress.</span>
         </h1>
         <p className="mt-4 max-w-[35rem] text-pretty text-soft md:text-lg md:leading-relaxed">
           A collection of things I&apos;m learning, with structured roadmaps, curated resources and practical exercises.
