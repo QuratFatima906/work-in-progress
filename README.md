@@ -1,6 +1,8 @@
-# Marketing Learning Dashboard
+# WIP
 
-Eight weeks, 40 tasks. Content comes from `curriculum.json`. Guests save progress in their browser. Signed-in learners can sync progress, notes and journal entries across devices. Export and import are available in either mode.
+WIP has two self-paced courses. Social Media Marketing covers 40 tasks in eight weeks (`curriculum.json`). The Etsy Experiment covers 70 tasks in 14 days (`etsy.json`).
+
+Guests save progress in their browser. Signed-in learners can sync progress, notes and journal entries across devices. Export and import are available in either mode.
 
 ```sh
 npm ci
