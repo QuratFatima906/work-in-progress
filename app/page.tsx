@@ -8,13 +8,13 @@ import { summary } from '@/lib/progress';
 
 const courses = [
   {
-    id: 'marketing', title: 'Social Media Marketing', duration: '8 weeks',
+    id: 'marketing', title: 'Social Media Marketing',
     description: 'Understanding audiences, creating content and learning how brands grow.',
     overview: '/social-media-marketing', resume: '/tasks/', progress: summary,
   },
   {
-    id: 'etsy', title: 'The Etsy Experiment', duration: '14 days',
-    description: 'From understanding a marketplace to building a small business of my own.',
+    id: 'etsy', title: 'The Etsy Experiment',
+    description: 'From understanding a marketplace to building a small business of your own.',
     overview: '/etsy', resume: '/etsy/', progress: etsySummary,
   },
 ] as const;
@@ -59,7 +59,7 @@ export default function Courses() {
           <span className="text-sm text-muted">{String(courses.length).padStart(2, '0')} courses</span>
         </div>
         <div className="grid gap-6 md:grid-cols-2">
-          {courses.map((course, index) => {
+          {courses.map((course) => {
             const { completed, total, percent, next } = course.progress(data);
             const unavailable = Boolean(message) && completed === 0;
             const [status, action] = cardState(completed, total, ready, unavailable);
@@ -70,10 +70,7 @@ export default function Courses() {
                 className="group flex flex-col overflow-hidden rounded-xl border border-line bg-paper transition-colors duration-200 hover:border-ink/30 focus-visible:outline-offset-4 motion-reduce:transition-none">
                 <CourseArt id={course.id} />
                 <div className="flex flex-1 flex-col p-5 lg:p-7">
-                  <p className="flex items-center gap-3 text-sm text-muted">
-                    {String(index + 1).padStart(2, '0')}<span className="h-px w-6 bg-muted/60" />{course.duration}
-                  </p>
-                  <h3 className="mt-3 text-[1.375rem] leading-tight font-medium tracking-tight lg:text-2xl">{course.title}</h3>
+                  <h3 className="text-[1.375rem] leading-tight font-medium tracking-tight lg:text-2xl">{course.title}</h3>
                   <p className="mt-2 mb-6 max-w-[40ch] flex-1 text-pretty text-soft">{course.description}</p>
                   <div className="flex justify-between text-sm text-soft tabular-nums">
                     <span>{status}</span><span>{ready && !unavailable ? percent + '%' : '—'}</span>
@@ -94,7 +91,7 @@ export default function Courses() {
         More things to learn, eventually.
       </div>
       <footer className="flex justify-end border-t border-line py-6">
-        <a href="https://quratt.com/" className="flex items-center gap-1 text-sm text-soft hover:underline">quratt.com <Arrow /></a>
+        <a href="https://quratt.com/" className="flex items-center gap-1 text-sm text-soft hover:text-ink">quratt.com <Arrow /></a>
       </footer>
     </>
   );

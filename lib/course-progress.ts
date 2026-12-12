@@ -24,7 +24,7 @@ export function courseData(data: Data, course: Course): Data {
     statuses: select(data.statuses),
     taskNotes: select(data.taskNotes),
     deliverableNotes: select(data.deliverableNotes),
-    journal: course === 'marketing' ? data.journal : [],
+    journal: data.journal.filter(({ id }) => id.startsWith('etsy-') === (course === 'etsy')),
   };
 }
 
@@ -36,7 +36,7 @@ export function replaceCourse(data: Data, course: Course, incoming: Data): Data 
     statuses: { ...other.statuses, ...selected.statuses },
     taskNotes: { ...other.taskNotes, ...selected.taskNotes },
     deliverableNotes: { ...other.deliverableNotes, ...selected.deliverableNotes },
-    journal: course === 'marketing' ? selected.journal : other.journal,
+    journal: [...other.journal, ...selected.journal],
   };
 }
 

@@ -12,9 +12,9 @@ export function AccountLinks() {
 
   return (
     <>
-      <li><Link className="block py-2 hover:underline" href={feedbackHref}>Feedback</Link></li>
+      <li><Link aria-current={path === '/feedback' ? 'page' : undefined} className="block py-2 hover:text-ink aria-[current=page]:font-medium aria-[current=page]:text-ink" href={feedbackHref}>Feedback</Link></li>
       <li>
-        <Link className="block py-2 hover:underline" href={`/account?returnTo=${encodeURIComponent(path)}`}>
+        <Link aria-current={path === '/account' ? 'page' : undefined} className="block py-2 hover:text-ink aria-[current=page]:font-medium aria-[current=page]:text-ink" href={`/account?returnTo=${encodeURIComponent(path)}`}>
           {account?.user ? 'Account' : 'Sign in'}
         </Link>
       </li>
