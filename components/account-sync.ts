@@ -20,12 +20,16 @@ export function startAccountSync(publish: (state: AccountState) => void, guestDa
   let state = EMPTY;
   let serverData = EMPTY.data;
   let queue: Save[] = [];
+  const memoryOnly = new Set<string>();
   let busy = false;
   let generation = 0;
   let timer: ReturnType<typeof setTimeout>;
 
   function show(next: Partial<AccountState>): void {
     state = { ...state, ...next };
+    if (memoryOnly.size && state.message === OFFLINE) {
+      state.message = 'Changes are waiting to sync. This browser could not store them. Keep this tab open.';
+    }
     publish(state);
   }
 
@@ -38,6 +42,7 @@ export function startAccountSync(publish: (state: AccountState) => void, guestDa
     storeDraft(draftKey('etsy', userId), null);
     generation++;
     queue = [];
+    memoryOnly.clear();
     serverData = EMPTY.data;
     try {
       clearAccount(userId, broadcast);
@@ -81,7 +86,7 @@ export function startAccountSync(publish: (state: AccountState) => void, guestDa
       const changedAccount = state.user?.id !== user.id;
       serverData = session.data;
       const stored = readQueue(user.id);
-      queue = [...stored, ...queue.filter((save) => !stored.some(({ id }) => id === save.id))];
+      queue = [...queue, ...stored.filter((save) => !queue.some(({ id }) => id === save.id))];
       const hasCopy = queue.some((save) => 'guest' in save);
       const offerCopy = state.offerCopy || (changedAccount && !hasCopy && diff(emptyData(), guestData()).length > 0);
 
@@ -103,6 +108,7 @@ export function startAccountSync(publish: (state: AccountState) => void, guestDa
         }
         if (result.status === 422 && 'guest' in save) {
           const { error } = await result.json();
+          memoryOnly.delete(save.id);
           dequeue(user.id, save.id);
           queue.shift();
           show({ pending: queue.length > 0, offerCopy: true, message: error });
@@ -120,6 +126,7 @@ export function startAccountSync(publish: (state: AccountState) => void, guestDa
         if ('guest' in save) {
           removeCopiedGuest(save.guest);
         }
+        memoryOnly.delete(save.id);
         dequeue(user.id, save.id);
         queue.shift();
         remember(user);
@@ -148,13 +155,12 @@ export function startAccountSync(publish: (state: AccountState) => void, guestDa
       return;
     }
     queue.push(save);
-    let message = OFFLINE;
     try {
       enqueue(state.user.id, save);
     } catch {
-      message = 'Changes are waiting to sync. This browser could not store them. Keep this tab open.';
+      memoryOnly.add(save.id);
     }
-    show({ data: project(), pending: true, message });
+    show({ data: project(), pending: true, message: OFFLINE });
     schedule();
   }
 
