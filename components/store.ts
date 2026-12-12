@@ -6,7 +6,7 @@ import { guestProgress } from '@/lib/guest-progress';
 
 import { startAccountSync, type AccountState } from './account-sync';
 
-type State = { data: Data; ready: boolean; retry?: boolean; message: string; account?: AccountState };
+type State = { data: Data; ready: boolean; retry?: boolean; unavailable?: boolean; message: string; account?: AccountState };
 let accountSync: ReturnType<typeof startAccountSync>;
 let guestState: State;
 

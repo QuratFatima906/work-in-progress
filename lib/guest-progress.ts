@@ -10,9 +10,10 @@ export function guestProgress(storage: () => Parameters<typeof load>[0]) {
   let data = base;
   let message = '';
   let pending = false;
+  let unavailable = false;
 
   function snapshot() {
-    return { data, message, retry: pending, ready: true };
+    return { data, message, unavailable, retry: pending, ready: true };
   }
 
   function read(): Loaded {
@@ -27,6 +28,7 @@ export function guestProgress(storage: () => Parameters<typeof load>[0]) {
     const result = read();
     if (result.status === 'blocked') {
       pending = true;
+      unavailable = true;
       message = blocked;
       return null;
     }
@@ -81,6 +83,7 @@ export function guestProgress(storage: () => Parameters<typeof load>[0]) {
       message = 'Saved progress differs from your edits. Export your changes before reloading to avoid losing them.';
       return snapshot();
     }
+    unavailable = false;
     if (!changes.length) {
       pending = false;
       base = latest;

@@ -106,10 +106,13 @@ test('failed initial reads and re-reads preserve the original until a successful
     store.getItem = () => { throw Error('Read failed'); };
     session.refresh();
     const result = session.update(d => ({ ...d, statuses: { ...d.statuses, 'etsy-d01-t01': 'Completed' } }));
+    assert.equal(result.unavailable, true);
     assert.equal(result.retry, true);
     assert.equal(store.m.get(KEY), original);
     store.getItem = read;
-    assert.equal(session.retry().retry, false);
+    const restored = session.retry();
+    assert.equal(restored.unavailable, false);
+    assert.equal(restored.retry, false);
     assert.deepEqual(load(store).data.statuses, { ...full().statuses, 'etsy-d01-t01': 'Completed' });
   }
 });
@@ -124,6 +127,7 @@ test('retry refuses to overwrite conflicting notes after a failed write', () => 
   save(store, { ...full(), taskNotes: { 'w1-d1': 'New notes' } });
   const result = session.retry();
   assert.equal(result.retry, true);
+  assert.equal(result.unavailable, false);
   assert.equal(result.data.taskNotes['w1-d1'], 'Draft');
   assert.equal(load(store).data.taskNotes['w1-d1'], 'New notes');
 });

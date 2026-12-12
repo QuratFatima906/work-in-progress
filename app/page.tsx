@@ -41,7 +41,7 @@ function cardState(completed: number, total: number, ready: boolean, unavailable
 }
 
 export default function Courses() {
-  const { data, ready, message } = useProgress();
+  const { data, ready, unavailable = false } = useProgress();
 
   return (
     <>
@@ -61,9 +61,8 @@ export default function Courses() {
         <div className="grid gap-6 md:grid-cols-2">
           {courses.map((course) => {
             const { completed, total, percent, next } = course.progress(data);
-            const unavailable = Boolean(message) && completed === 0;
             const [status, action] = cardState(completed, total, ready, unavailable);
-            const href = completed && next ? course.resume + next.id : course.overview;
+            const href = !unavailable && completed && next ? course.resume + next.id : course.overview;
 
             return (
               <Link key={course.id} href={href}
