@@ -14,7 +14,19 @@
 }
 @layer base {
   html { color-scheme: light; scroll-padding-top: 5rem; }
-  body { background: var(--color-paper); color: var(--color-ink); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+  /* The modal is in the top layer, outside the body's safe padding. */
+  dialog[data-course-menu] {
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+  a, button, input, select, summary { touch-action: manipulation; }
+  button, summary { -webkit-user-select: none; user-select: none; }
   h1 { font-size: 1.5rem; line-height: 1.35; font-weight: 500; letter-spacing: -0.01em; text-wrap: balance; }
   h2 { font-size: 1rem; line-height: 1.5; font-weight: 500; }
   button, select, summary { cursor: pointer; }
@@ -80,6 +92,7 @@ html:has(dialog[data-course-menu][open]) { overflow: hidden; }
 }
 
 @media (any-pointer: coarse), (max-width: 63.99rem) {
+  .field { min-height: 44px; }
   .btn, .row, button.link, header a, footer a, a.link {
     min-height: 44px;
   }

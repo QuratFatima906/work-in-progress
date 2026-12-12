@@ -61,7 +61,7 @@ export function CourseSettings({ disabled, onExport, onImport, onReset }: Course
       <div id={id} popover="auto" ref={panel} role="group" aria-label="Course settings"
         className="course-settings fixed inset-auto m-0 w-48 rounded-xl border border-line bg-paper p-1 text-sm text-ink shadow-lg
           [&_button]:block [&_button]:min-h-11 [&_button]:w-full [&_button]:rounded-lg [&_button]:px-3
-          [&_button]:text-left [&_button:hover]:bg-fill [&_button:active]:bg-line">
+          [&_button]:text-left [&_button]:hover:bg-fill [&_button:active]:bg-line">
         <button type="button" onClick={() => select(onExport)}>Export progress</button>
         <button type="button" onClick={() => select(onImport)}>Import progress</button>
         <div className="my-1 border-t border-line" />

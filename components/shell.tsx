@@ -84,7 +84,7 @@ export function Shell({ children }: { children: ReactNode }) {
 
   if (path === '/') {
     return (
-      <div className="min-h-dvh bg-[#faf9f6]">
+      <div className="min-h-[calc(100dvh-env(safe-area-inset-top)-env(safe-area-inset-bottom))] bg-[#faf9f6]">
         <SiteHeader>
           <nav aria-label="Account">
             <ul className="flex gap-4 text-sm text-soft"><AccountLinks /></ul>
@@ -133,7 +133,7 @@ export function Shell({ children }: { children: ReactNode }) {
       </CourseHeader>
       <div className={active ? "md:grid md:grid-cols-[16.25rem_minmax(0,1fr)]" : ""}>
         {active && <aside className="hidden border-r border-line md:sticky md:top-0 md:flex lg:top-16 md:h-[calc(100dvh-4rem)] md:flex-col">
-          <nav ref={sidebar} aria-label={navLabel} className="min-h-0 flex-1 overflow-y-auto px-3 py-5">
+          <nav ref={sidebar} aria-label={navLabel} className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-5">
             {taskList}
           </nav>
           {progress}

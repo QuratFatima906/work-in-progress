@@ -55,7 +55,7 @@ export function CourseHeader({ active, marketing, navLabel, taskList, children }
                 menu.current?.close();
               }
             }}>
-            <div className="sticky top-0 flex h-14 items-center justify-between border-b border-line bg-paper pr-2 pl-5">
+            <div className="sticky top-[env(safe-area-inset-top)] flex h-14 items-center justify-between border-b border-line bg-paper pr-2 pl-5">
               <span className="text-[15px] font-medium tracking-tight">{title}</span>
               <button type="button" aria-label="Close course menu" className="grid size-11 place-items-center rounded-full active:bg-fill"
                 onClick={() => menu.current?.close()}>

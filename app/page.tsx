@@ -66,7 +66,7 @@ export default function Courses() {
 
             return (
               <Link key={course.id} href={href}
-                className="flex flex-col overflow-hidden rounded-xl border border-line bg-paper transition-colors duration-150 ease-out hover:border-ink/30 focus-visible:outline-offset-4 motion-reduce:transition-none">
+                className="flex flex-col overflow-hidden rounded-xl border border-line bg-paper transition-colors duration-150 ease-out hover:border-ink/30 active:border-ink/50 [-webkit-tap-highlight-color:transparent] focus-visible:outline-offset-4 motion-reduce:transition-none">
                 <CourseArt id={course.id} />
                 <div className="flex flex-1 flex-col p-5 lg:p-7">
                   <h3 className="text-[1.375rem] leading-tight font-medium tracking-tight lg:text-2xl">{course.title}</h3>

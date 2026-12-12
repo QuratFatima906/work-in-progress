@@ -9,6 +9,10 @@ import { JOURNAL_FIELDS, type JournalEntry } from '@/lib/progress';
 import { draftKey, readDraft, storeDraft } from '@/lib/journal-drafts';
 import { courseData, type Course } from '@/lib/course-progress';
 
+function focusDate(input: HTMLInputElement | null) {
+  if (input && !window.matchMedia('(any-pointer: coarse)').matches) input.focus();
+}
+
 const etsyPrompts = [
   'Product idea or shop',
   'What caught your attention?',
@@ -73,7 +77,7 @@ function JournalEditor({ course, storageKey }: { course: Course; storageKey: str
         <form className="mt-6 space-y-4 border-t border-line pt-6" onSubmit={(e) => { e.preventDefault(); saveDraft(draft); }}>
           {restored && <p role="status" className="label">Draft restored from this tab.</p>}
           <label className="block"><span className="label mb-1">Date</span>
-            <input autoFocus className="field max-w-48" type="date" required max="9999-12-31" value={draft.date} onChange={(e) => changeDraft({ ...draft, date: e.target.value })} />
+            <input ref={focusDate} className="field max-w-48" type="date" required max="9999-12-31" value={draft.date} onChange={(e) => changeDraft({ ...draft, date: e.target.value })} />
           </label>
           {fields.map((f) => (
             <label key={f.key} className="block"><span className="label mb-1">{f.label}</span>
