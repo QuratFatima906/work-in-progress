@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { parseData, summary, type Data } from '@/lib/progress';
-import { update, useProgress } from './store';
+import { retryGuestSave, update, useProgress } from './store';
 import { AccountLinks, CopyProgress } from './account-menu';
 import { Confirm } from './ui';
 
@@ -33,7 +33,13 @@ function exportProgress(data: Data, course: Course) {
 }
 
 export function Shell({ children }: { children: ReactNode }) {
-  const { data, ready, message } = useProgress();
+  const { data, ready, message, retry } = useProgress();
+  const status = message && (
+    <div role="alert" className="my-4 rounded-lg border border-line p-3 text-sm">
+      <p>{message}</p>
+      {retry && <button className="btn mt-2" onClick={retryGuestSave}>Retry storage</button>}
+    </div>
+  );
   const path = usePathname();
   const etsy = path === '/etsy' || path.startsWith('/etsy/');
   const marketing = marketingLinks.some(([href]) => path === href) || path.startsWith('/tasks/');
@@ -84,7 +90,7 @@ export function Shell({ children }: { children: ReactNode }) {
           </nav>
         </SiteHeader>
         <main id="main" className="mx-auto w-[calc(100%-2.5rem)] max-w-[1040px]">
-          {message && <p role="alert" className="my-4 rounded-lg border border-ink p-3">{message}</p>}
+          {status}
           <CopyProgress />
           {children}
         </main>
@@ -132,8 +138,8 @@ export function Shell({ children }: { children: ReactNode }) {
           {progress}
         </aside>}
         <main id="main" tabIndex={-1} className="mx-auto w-full max-w-[46.25rem] px-5 py-8 outline-none md:py-20">
+          {status}
           <div role="alert">
-            {message && <p className="mb-6 rounded-lg border border-ink p-3">{message}</p>}
             {notice && <p className="mb-6 rounded-lg border border-ink p-3">{notice}</p>}
           </div>
           <CopyProgress />

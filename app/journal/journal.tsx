@@ -6,6 +6,7 @@ import { Confirm } from '@/components/ui';
 import { curriculum } from '@/lib/curriculum';
 import { JOURNAL_FIELDS, type JournalEntry } from '@/lib/progress';
 
+import { draftKey, readDraft, storeDraft } from '@/lib/journal-drafts';
 import { courseData, type Course } from '@/lib/course-progress';
 
 const etsyPrompts = [
@@ -23,16 +24,37 @@ const blank = (course: Course): JournalEntry => ({
 });
 
 export function Journal({ course = 'marketing' }: { course?: Course }) {
+  const { ready, account } = useProgress();
+  if (!ready || !account || account.checking) {
+    return <h1>Journal</h1>;
+  }
+  const storageKey = draftKey(course, account?.user?.id);
+  return <JournalEditor key={storageKey} course={course} storageKey={storageKey} />;
+}
+
+function JournalEditor({ course, storageKey }: { course: Course; storageKey: string }) {
   const prompts = course === 'etsy' ? etsyPrompts : curriculum.journalPrompts;
   const fields = JOURNAL_FIELDS.map((key, i) => ({ key, label: prompts[i] }));
   const { data, ready, account } = useProgress();
-  const [draft, setDraft] = useState<JournalEntry | null>(null);
+  const [draft, setDraft] = useState(() => readDraft(storageKey, course));
+  const [recoverable, setRecoverable] = useState(true);
+  const [restored, setRestored] = useState(Boolean(draft));
   const [deleting, setDeleting] = useState<string | null>(null);
   const [error, setError] = useState('');
   const entries = courseData(data, course).journal.sort((a, b) => b.date.localeCompare(a.date));
 
+  function changeDraft(entry: JournalEntry) {
+    setDraft(entry);
+    setRecoverable(storeDraft(storageKey, entry));
+  }
+
   function edit(entry: JournalEntry | null) {
     setError('');
+    setRestored(false);
+    if (!entry) {
+      storeDraft(storageKey, null);
+    }
+    setRecoverable(true);
     setDraft(entry);
   }
   function saveDraft(entry: JournalEntry) {
@@ -49,15 +71,17 @@ export function Journal({ course = 'marketing' }: { course?: Course }) {
       <h1>Journal</h1>
       {draft ? (
         <form className="mt-6 space-y-4 border-t border-line pt-6" onSubmit={(e) => { e.preventDefault(); saveDraft(draft); }}>
+          {restored && <p role="status" className="label">Draft restored from this tab.</p>}
           <label className="block"><span className="label mb-1">Date</span>
-            <input autoFocus className="field max-w-48" type="date" required max="9999-12-31" value={draft.date} onChange={(e) => setDraft({ ...draft, date: e.target.value })} />
+            <input autoFocus className="field max-w-48" type="date" required max="9999-12-31" value={draft.date} onChange={(e) => changeDraft({ ...draft, date: e.target.value })} />
           </label>
           {fields.map((f) => (
             <label key={f.key} className="block"><span className="label mb-1">{f.label}</span>
-              <textarea maxLength={account?.user ? NOTE_LIMIT : undefined} className="field" rows={f.key === 'brand' ? 1 : 3} value={draft[f.key]} onChange={(e) => setDraft({ ...draft, [f.key]: e.target.value })} />
+              <textarea maxLength={account?.user ? NOTE_LIMIT : undefined} className="field" rows={f.key === 'brand' ? 1 : 3} value={draft[f.key]} onChange={(e) => changeDraft({ ...draft, [f.key]: e.target.value })} />
             </label>
           ))}
-          <p role="alert">{error}</p>
+          {!recoverable && <p role="alert">Draft recovery is unavailable. Save this entry before leaving.</p>}
+          {error && <p role="alert">{error}</p>}
           <div className="flex gap-3">
             <button className="btn btn-primary">Save entry</button>
             <button type="button" className="btn" onClick={() => edit(null)}>Cancel</button>

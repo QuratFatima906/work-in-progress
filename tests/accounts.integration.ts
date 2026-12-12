@@ -11,7 +11,7 @@ import { POST as startAuth } from '../app/api/auth/[...nextauth]/route.ts';
 import { POST as signOut } from '../app/api/account/sign-out/route.ts';
 import { DELETE as deleteAccount } from '../app/api/account/route.ts';
 import { accountServices } from '../lib/accounts/auth.ts';
-import { tasks } from '../lib/curriculum.ts';
+import { tasks, etsyTasks } from '../lib/curriculum.ts';
 import { emptyData } from '../lib/progress.ts';
 
 const origin = 'http://localhost:3000';
@@ -106,9 +106,30 @@ test('real PostgreSQL and Better Auth sessions isolate learners and protect admi
     assert.equal(report.tasks.length, tasks.length);
     assert.ok(report.tasks.every(({ done }: { done: number }) => done === 1));
 
+    assert.deepEqual(report.courses.etsy, { started: 0, completed: 0 });
+    assert.deepEqual(report.courses.marketing, { started: 1, completed: 1 });
+    await database.query(
+      `INSERT INTO learner_progress (user_id,kind,item_id,value) VALUES ($1,'statuses',$2,'"Completed"')`,
+      [learner.id, etsyTasks[0].id],
+    );
+    const previous = await (await analytics(request(owner))).json();
+    assert.deepEqual(previous.courses.etsy, { started: 1, completed: 0 });
+    const etsyChanges = etsyTasks.map(({ id }) => ({ id, kind: 'statuses', value: 'Completed' }));
+    for (const changes of [etsyChanges.slice(1), etsyChanges.map(change => ({ ...change, value: null }))]) {
+      assert.equal((await save(request(learner, { id: randomUUID(), changes }))).status, 200);
+    }
+    const both = await (await analytics(request(owner))).json();
+    assert.deepEqual(both.courses.etsy, { started: 1, completed: 1 });
+    assert.deepEqual(both.courses.marketing, report.courses.marketing);
+    assert.equal(both.totals.completed, 1);
+    assert.equal(both.tasks.length, tasks.length + etsyTasks.length);
+    assert.ok(both.tasks.every(({ done }: { done: number }) => done === 1));
+
     const message = { message: 'Add a practice example', type: 'Suggestion', taskId: first };
     assert.equal((await feedback(request(learner, message))).status, 201);
+    assert.equal((await feedback(request(learner, { ...message, taskId: 'etsy-d01' }))).status, 201);
     const inbox = await (await feedbackInbox(request(owner))).json();
+    assert.ok(inbox.feedback.some((item: { taskId: string }) => item.taskId === 'etsy-d01'));
     assert.equal(inbox.feedback[0].message, message.message);
     assert.equal(inbox.feedback[0].name, 'Learner');
 

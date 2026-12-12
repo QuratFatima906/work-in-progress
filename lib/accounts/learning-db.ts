@@ -1,9 +1,10 @@
 import type { Pool, PoolClient } from 'pg';
-import { tasks } from '../curriculum.ts';
+import { tasks, etsyTasks, taskIds } from '../curriculum.ts';
 import { emptyData, type Data } from '../progress.ts';
 import { apply, diff, mergeGuest, NOTE_LIMIT, type Change, type Save } from './changes.ts';
 
-const taskIds = tasks.map(({ id }) => id);
+const marketingIds = tasks.map(({ id }) => id);
+const etsyIds = etsyTasks.map(({ id }) => id);
 
 export async function readLearning(db: Pool | PoolClient, userId: string): Promise<Data> {
   const { rows } = await db.query<Change>(
@@ -69,25 +70,32 @@ export async function saveLearning(pool: Pool, userId: string, save: Save): Prom
         changes = save.changes;
       }
 
+      const completed = changes.filter(({ kind, value }) => kind === 'statuses' && value === 'Completed').map(({ id }) => id);
+      if (changes.some(change => change.kind === 'statuses')) {
+        /* Capture existing Etsy progress before a reset. */
+        await db.query(
+          `INSERT INTO learner_task_history (user_id, task_id)
+           SELECT $1, task_id FROM unnest($2::text[]) AS task_id WHERE task_id = ANY($3::text[])
+           UNION SELECT user_id, item_id FROM learner_progress
+             WHERE user_id = $1 AND kind = 'statuses' AND value = '"Completed"'::jsonb AND item_id = ANY($3::text[])
+           ON CONFLICT DO NOTHING`,
+          [userId, completed, [...taskIds]],
+        );
+      }
       for (const change of changes) {
         await writeChange(db, userId, change);
       }
 
-      const completed = changes.filter(({ kind, value }) => kind === 'statuses' && value === 'Completed').map(({ id }) => id);
-      await db.query(
-        `INSERT INTO learner_task_history (user_id, task_id)
-         SELECT $1, task_id FROM unnest($2::text[]) AS task_id
-         WHERE task_id = ANY($3::text[]) ON CONFLICT DO NOTHING`,
-        [userId, completed, taskIds],
-      );
       await db.query(
         `UPDATE learner_milestones SET
            started_at = coalesce(started_at, CASE WHEN history.done > 0 THEN now() END),
-           completed_at = coalesce(completed_at, CASE WHEN history.done = cardinality($2::text[]) THEN now() END)
-         FROM (SELECT count(*) AS done FROM learner_task_history
-               WHERE user_id = $1 AND task_id = ANY($2::text[])) AS history
+           completed_at = coalesce(completed_at, CASE WHEN history.marketing = cardinality($2::text[]) OR history.etsy = cardinality($3::text[]) THEN now() END)
+         FROM (SELECT count(*) AS done,
+                 count(*) FILTER (WHERE task_id = ANY($2::text[])) AS marketing,
+                 count(*) FILTER (WHERE task_id = ANY($3::text[])) AS etsy
+               FROM learner_task_history WHERE user_id = $1) AS history
          WHERE user_id = $1`,
-        [userId, taskIds],
+        [userId, marketingIds, etsyIds],
       );
     }
 

@@ -1,6 +1,6 @@
 'use client';
 
-import { useId, useRef } from 'react';
+import { useEffect, useId, useRef } from 'react';
 
 interface CourseSettingsProps {
   disabled: boolean;
@@ -11,7 +11,28 @@ interface CourseSettingsProps {
 
 export function CourseSettings({ disabled, onExport, onImport, onReset }: CourseSettingsProps) {
   const id = useId();
+  const openedAt = useRef(0);
   const panel = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const menu = panel.current;
+    function dismiss() {
+      if (menu?.matches(':popover-open')) {
+        menu.hidePopover();
+      }
+    }
+    function dismissAfterScroll() {
+      if (window.scrollY !== openedAt.current) {
+        dismiss();
+      }
+    }
+    window.addEventListener('resize', dismiss);
+    window.addEventListener('scroll', dismissAfterScroll);
+    return () => {
+      window.removeEventListener('resize', dismiss);
+      window.removeEventListener('scroll', dismissAfterScroll);
+    };
+  }, []);
 
   function select(action: () => void) {
     panel.current?.hidePopover();
@@ -23,6 +44,7 @@ export function CourseSettings({ disabled, onExport, onImport, onReset }: Course
       <button type="button" aria-label="Course settings" popoverTarget={id} disabled={disabled}
         className="grid size-11 place-items-center rounded-lg text-muted hover:bg-fill hover:text-ink active:bg-line"
         onClick={(event) => {
+          openedAt.current = window.scrollY;
           const rect = event.currentTarget.getBoundingClientRect();
           if (panel.current) {
             panel.current.toggleAttribute("data-pointer", event.detail > 0);

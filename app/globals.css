@@ -27,7 +27,7 @@
   .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 2.5rem; border-radius: 999px; padding: 0.4rem 1.25rem; border: 1px solid var(--color-line); background: #fff; box-shadow: var(--shadow-soft); font-size: 0.875rem; font-weight: 500; transition: transform 160ms var(--ease-out); }
   .btn-primary { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-paper); }
   .btn:active:not(:disabled) { transform: scale(0.97); }
-  .link { text-decoration: none; overflow-wrap: anywhere; }
+  .link { color: var(--color-done); text-decoration: none; overflow-wrap: anywhere; }
   .label { display: block; color: var(--color-muted); font-size: 0.875rem; }
   .prose { color: var(--color-soft); }
   .row { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; min-height: 2rem; border-radius: 6px; padding: 0.25rem 0.5rem; font-size: 0.875rem; color: var(--color-soft); }
@@ -38,7 +38,7 @@
   .progress::-moz-progress-bar { background: var(--color-done); }
   @media (hover: hover) and (pointer: fine) {
     .row:hover:not([aria-current='page']) { background: var(--color-fill); }
-    .link:hover { color: var(--color-done); }
+    .link:hover { color: var(--color-ink); }
   }
   @media (prefers-reduced-motion: reduce) {
     .btn { transition: none; }
@@ -77,4 +77,23 @@ html:has(dialog[data-course-menu][open]) { overflow: hidden; }
     transform: none;
     transition-duration: 100ms;
   }
+}
+
+@media (any-pointer: coarse), (max-width: 63.99rem) {
+  .btn, .row, button.link, header a, footer a, a.link {
+    min-height: 44px;
+  }
+  header a:not(.grid), footer a, a.link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+  a.link svg { flex-shrink: 0; margin-left: 0; }
+  .row, button.link { min-width: 44px; }
+  a.link { max-width: 100%; }
+}
+
+button[popovertarget]:has(+ :popover-open) {
+  background: var(--color-fill);
+  color: var(--color-ink);
 }

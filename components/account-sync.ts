@@ -1,3 +1,4 @@
+import { draftKey, storeDraft } from '@/lib/journal-drafts';
 import { apply, diff, parseSave, type Save } from '@/lib/accounts/changes';
 import { emptyData, type Data } from '@/lib/progress';
 import { cacheAccount, clearAccount, dequeue, enqueue, fitsRequest, readCache, readQueue, removeCopiedGuest, SIGNED_OUT, type Learner } from './account-cache';
@@ -33,6 +34,8 @@ export function startAccountSync(publish: (state: AccountState) => void, guestDa
   }
 
   function clear(userId: string, broadcast: boolean): void {
+    storeDraft(draftKey('marketing', userId), null);
+    storeDraft(draftKey('etsy', userId), null);
     generation++;
     queue = [];
     serverData = EMPTY.data;

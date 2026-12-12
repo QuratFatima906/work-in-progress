@@ -1,6 +1,6 @@
 import { learner, permitsWrite, privateJson, readJson } from '../../../lib/accounts/access.ts';
 import { FEEDBACK_LIMIT } from '../../../lib/accounts/changes.ts';
-import { tasks } from '../../../lib/curriculum.ts';
+import { lessons } from '../../../lib/lesson-links.ts';
 
 export async function POST(request: Request): Promise<Response> {
   const account = await learner(request);
@@ -17,7 +17,7 @@ export async function POST(request: Request): Promise<Response> {
   }
   const { message, type, taskId } = payload;
   if (typeof message !== 'string' || !message.trim() || message.length > FEEDBACK_LIMIT || message.includes('\0') ||
-    (type !== 'Feedback' && type !== 'Suggestion') || (taskId !== null && !tasks.some(({ id }) => id === taskId))) {
+    (type !== 'Feedback' && type !== 'Suggestion') || (taskId !== null && !lessons.some(({ id }) => id === taskId))) {
     return privateJson({ error: 'Check the message, type and task and try again.' }, 422);
   }
 

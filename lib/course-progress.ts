@@ -1,5 +1,5 @@
 import { days, etsyTasks } from './curriculum.ts';
-import { emptyData, statusOf, type Data } from './progress.ts';
+import { emptyData, progressPercent, statusOf, type Data } from './progress.ts';
 
 export function countDone(data: Data, tasks: { id: string }[]): number {
   return tasks.filter(({ id }) => statusOf(data, id) === 'Completed').length;
@@ -9,7 +9,7 @@ export function etsySummary(data: Data) {
   const completed = countDone(data, etsyTasks);
   const total = etsyTasks.length;
   const next = days.find((day) => countDone(data, day.tasks) < day.tasks.length);
-  return { completed, total, percent: Math.round(completed * 100 / total), next };
+  return { completed, total, percent: progressPercent(completed, total), next };
 }
 
 export type Course = 'etsy' | 'marketing';

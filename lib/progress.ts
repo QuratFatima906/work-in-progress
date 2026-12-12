@@ -17,13 +17,17 @@ export const emptyData = (): Data => ({ version: 1, statuses: {}, taskNotes: {},
 export const statusOf = (d: Data, id: string): Status => d.statuses[id] ?? 'Not started';
 export const resetStatuses = (d: Data): Data => ({ ...d, statuses: {} });
 
+export function progressPercent(completed: number, total: number): number {
+  return total ? Math.floor(completed * 100 / total) : 0;
+}
+
 export function summary(d: Data) {
   const completed = tasks.filter((t) => statusOf(d, t.id) === 'Completed').length;
   const next = tasks.find((t) => statusOf(d, t.id) !== 'Completed');
   return {
     completed,
     total: tasks.length,
-    percent: Math.floor((completed / tasks.length) * 100),
+    percent: progressPercent(completed, tasks.length),
     next,
     currentWeek: next?.week ?? tasks[tasks.length - 1].week,
   };

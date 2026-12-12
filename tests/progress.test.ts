@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { tasks, curriculum } from '../lib/curriculum.ts';
 import { emptyData, parseData, resetStatuses, summary, type Data } from '../lib/progress.ts';
+import { guestProgress } from '../lib/guest-progress.ts';
 import { KEY, load, save } from '../lib/storage.ts';
 
 function fake(initial: Record<string, string> = {}) {
@@ -91,4 +92,54 @@ test('corrupt data stays put if the backup cannot be written', () => {
   s.setItem = () => { throw new Error('quota'); };
   assert.equal(load(s).status, 'blocked');
   assert.equal(s.m.get(KEY), '{broken');
+});
+
+test('failed initial reads and re-reads preserve the original until a successful retry', () => {
+  for (const failInitially of [true, false]) {
+    const original = JSON.stringify(full());
+    const store = fake({ [KEY]: original });
+    const session = guestProgress(() => store);
+    if (!failInitially) {
+      session.refresh();
+    }
+    const read = store.getItem;
+    store.getItem = () => { throw Error('Read failed'); };
+    session.refresh();
+    const result = session.update(d => ({ ...d, statuses: { ...d.statuses, 'etsy-d01-t01': 'Completed' } }));
+    assert.equal(result.retry, true);
+    assert.equal(store.m.get(KEY), original);
+    store.getItem = read;
+    assert.equal(session.retry().retry, false);
+    assert.deepEqual(load(store).data.statuses, { ...full().statuses, 'etsy-d01-t01': 'Completed' });
+  }
+});
+
+test('retry refuses to overwrite conflicting notes after a failed write', () => {
+  const store = fake({ [KEY]: JSON.stringify(full()) });
+  const session = guestProgress(() => store);
+  const write = store.setItem;
+  store.setItem = () => { throw Error('Quota reached'); };
+  session.update(d => ({ ...d, taskNotes: { 'w1-d1': 'Draft' } }));
+  store.setItem = write;
+  save(store, { ...full(), taskNotes: { 'w1-d1': 'New notes' } });
+  const result = session.retry();
+  assert.equal(result.retry, true);
+  assert.equal(result.data.taskNotes['w1-d1'], 'Draft');
+  assert.equal(load(store).data.taskNotes['w1-d1'], 'New notes');
+});
+
+test('failed backup during editing never replaces the unreadable record', () => {
+  const store = fake({});
+  const session = guestProgress(() => store);
+  session.refresh();
+  store.m.set(KEY, 'bad');
+  const write = store.setItem;
+  store.setItem = (key, value) => {
+    if (key !== KEY) {
+      throw Error('Backup failed');
+    }
+    write(key, value);
+  };
+  assert.equal(session.update(() => full()).retry, true);
+  assert.equal(store.getItem(KEY), 'bad');
 });

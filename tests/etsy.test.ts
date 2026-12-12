@@ -61,3 +61,12 @@ test('Etsy journal entries sync and survive legacy marketing imports independent
   assert.deepEqual(replaceCourse(data, 'marketing', emptyData()).journal, [etsy]);
   assert.deepEqual(replaceCourse(data, 'etsy', emptyData()).journal, [legacy]);
 });
+
+test('both course summaries round down partial percentages', () => {
+  const data = emptyData();
+  data.statuses[tasks[0].id] = 'Completed';
+  data.statuses[etsyTasks[0].id] = 'Completed';
+  data.statuses[etsyTasks[1].id] = 'Completed';
+  assert.equal(summary(data).percent, 2);
+  assert.equal(etsySummary(data).percent, 2);
+});

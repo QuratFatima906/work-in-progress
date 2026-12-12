@@ -2,12 +2,13 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { lessons } from '@/lib/lesson-links';
 import { copyGuestProgress, useProgress } from './store';
 
 export function AccountLinks() {
   const { account } = useProgress();
   const path = usePathname();
-  const taskId = path.startsWith('/tasks/') ? path.split('/')[2] : null;
+  const taskId = lessons.find(lesson => lesson.href === path)?.id;
   const feedbackHref = taskId ? `/feedback?task=${encodeURIComponent(taskId)}` : '/feedback';
 
   return (

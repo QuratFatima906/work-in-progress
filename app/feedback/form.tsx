@@ -4,9 +4,9 @@ import Link from 'next/link';
 import { useState, type FormEvent } from 'react';
 import { useProgress } from '@/components/store';
 import { FEEDBACK_LIMIT } from '@/lib/accounts/changes';
-import type { Task } from '@/lib/curriculum';
+import type { lessons } from '@/lib/lesson-links';
 
-export function FeedbackForm({ task }: { task?: Task }) {
+export function FeedbackForm({ task }: { task?: (typeof lessons)[number] }) {
   const { account } = useProgress();
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState('');
@@ -47,7 +47,7 @@ export function FeedbackForm({ task }: { task?: Task }) {
   return (
     <div className="grid max-w-prose gap-5">
       <h1>Feedback</h1>
-      {task && <p className="text-sm text-muted">About <Link className="link" href={`/tasks/${task.id}`}>{task.title}</Link></p>}
+      {task && <p className="text-sm text-muted">About <Link className="link" href={task.href}>{task.title}</Link></p>}
       {account?.checking !== false ? <p role="status">Checking your session…</p> : user ? (
         <form className="grid gap-4" onSubmit={(event) => void send(event)}>
           <label className="grid max-w-56 gap-1">
