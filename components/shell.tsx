@@ -33,7 +33,7 @@ function exportProgress(data: Data, course: Course) {
 }
 
 export function Shell({ children }: { children: ReactNode }) {
-  const { data, ready, message, retry } = useProgress();
+  const { data, ready, message, retry, unavailable } = useProgress();
   const status = message && (
     <div role="alert" className="my-4 rounded-lg border border-line p-3 text-sm">
       <p>{message}</p>
@@ -101,7 +101,7 @@ export function Shell({ children }: { children: ReactNode }) {
   const taskList = <CourseNavigation course={course} />;
   const progress = (
     <div className="flex items-center justify-between gap-2 border-t border-line py-1 pr-2 pl-5">
-      <p className="text-sm text-muted tabular-nums">{s.completed}/{s.total} complete</p>
+      <p className="text-sm text-muted tabular-nums">{unavailable ? 'Progress unavailable' : `${s.completed}/${s.total} complete`}</p>
       <CourseSettings
         key={course}
         disabled={!ready}

@@ -43,7 +43,7 @@ const groups = {
 };
 
 export function CourseNavigation({ course }: { course: Course }) {
-  const { data } = useProgress();
+  const { data, unavailable } = useProgress();
   const path = usePathname();
 
   return groups[course].map(({ label, title, items }) => {
@@ -52,14 +52,14 @@ export function CourseNavigation({ course }: { course: Course }) {
       <section key={label} className="mb-5">
         <h2 className="flex justify-between gap-2 px-2 pb-1 text-xs font-normal text-muted">
           <span title={title}>{label}</span>
-          <span className="tabular-nums">{countDone(data, tasks)}/{tasks.length}</span>
+          {!unavailable && <span className="tabular-nums">{countDone(data, tasks)}/{tasks.length}</span>}
         </h2>
         <ul>
           {items.map((item) => (
             <li key={item.href}>
               <Link className="row" href={item.href} aria-current={path === item.href ? 'page' : undefined}>
                 <span className="truncate" title={item.title}>{item.label}</span>
-                {countDone(data, item.tasks) === item.tasks.length && <Tick />}
+                {!unavailable && countDone(data, item.tasks) === item.tasks.length && <Tick />}
               </Link>
             </li>
           ))}
